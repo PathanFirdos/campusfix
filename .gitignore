@@ -1,0 +1,25 @@
+# secrets
+.env
+*.pem
+*.tfvars
+*.tfstate
+*.tfstate.*
+
+# python
+venv/
+__pycache__/
+*.pyc
+
+# node
+node_modules/
+
+# java
+target/
+*.class
+
+# terraform
+.terraform/
+
+# editor / OS
+.vscode/
+.DS_Store
