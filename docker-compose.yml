@@ -1,0 +1,26 @@
+# CampusFix: local services. For now only the database.
+# Start:   docker compose up -d
+# Stop:    docker compose down
+# Reset DB (deletes all data, re-runs db/schema.sql):  docker compose down -v
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: campusfix-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-campusfix}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-campusfix}
+      POSTGRES_DB: ${POSTGRES_DB:-campusfix}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # runs once, only when the data volume is empty
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-campusfix} -d ${POSTGRES_DB:-campusfix}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

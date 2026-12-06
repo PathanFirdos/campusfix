@@ -1,0 +1,14 @@
+﻿category_code,description,complaint_type,first_handler_role,escalation_1,escalation_2,deadline_hours,anonymous_allowed
+FAC_WIFI,Wi-Fi and network problems,problem,IT Head,Admin Officer,Registrar,48,no
+FAC_WATER,"Water, taps and plumbing",problem,Maintenance Supervisor,Admin Officer,Registrar,24,no
+FAC_BUILDING,"Classroom, corridor, furniture and electrical faults",problem,Maintenance Supervisor,Admin Officer,Registrar,72,no
+FAC_LAB,Lab equipment faults (handler is the Lab In-charge of the same department),problem,Lab In-charge,HOD,Dean Academics,72,no
+HOSTEL,"Hostel issues, and complaints about the warden",problem,Warden,Admin Officer,Registrar,48,yes
+SEC_GUARD,Complaints about guards and watchmen,conduct,Security Head,Admin Officer,Registrar,72,yes
+SSEC_STAFF,Student section staff not cooperating or delaying work,conduct,Student Section In-charge,Registrar,Principal,72,yes
+SSEC_ID,ID card requests and problems,request,Student Section In-charge,Registrar,Principal,120,no
+FAC_TEACHER,Complaints about a class teacher or faculty member,conduct,HOD,Dean Academics,Principal,120,yes
+HOD_COMPLAINT,Complaints about an HOD (never goes to the HOD),conduct,Dean Academics,Principal,Director,168,yes
+STAFF_SUPERIOR,Staff or faculty complaint about their own superior (goes to that superior's manager),conduct,Manager of the person complained about,Next level up,Next level up,168,yes
+PLC,Placement doubts and complaints,request,Placement Coordinator,Training and Placement Head,Principal,48,no
+OTHER,Unclear complaint: needs human triage,problem,Admin Officer,Registrar,Principal,72,no

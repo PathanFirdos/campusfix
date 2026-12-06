@@ -1,0 +1,51 @@
+﻿id,text,language,department,submitter_role,about_role,expected_category,expected_handler_role,expected_priority,anonymous,note
+1,The Wi-Fi in Block B has not been working since morning. Nobody can use the internet in the library.,English,CSE,student,,FAC_WIFI,IT Head,medium,no,
+2,Wi-Fi is very slow in hostel room 204 every evening.,English,IT,student,,FAC_WIFI,IT Head,low,no,
+3,There is no water in the washroom on the second floor of Block A.,English,CSE,student,,FAC_WATER,Maintenance Supervisor,high,no,
+4,The tap near the canteen is leaking and wasting water.,English,ENTC,student,,FAC_WATER,Maintenance Supervisor,low,no,
+5,Two ceiling fans in classroom B-302 are not working and the projector is also broken.,English,CSE,student,,FAC_BUILDING,Maintenance Supervisor,medium,no,Two faults in one complaint
+6,The benches in room A-105 are broken and students are getting hurt.,English,IT,faculty,,FAC_BUILDING,Maintenance Supervisor,high,no,Safety risk
+7,"Computers 5, 8 and 12 in the CSE lab are not turning on.",English,CSE,student,,FAC_LAB,Lab In-charge,medium,no,Handler is the CSE Lab In-charge
+8,The AC in the IT lab is not working and the equipment is overheating.,English,IT,faculty,,FAC_LAB,Lab In-charge,high,no,Handler is the IT Lab In-charge
+9,The corridor light near the library has been off for a week and it is dark at night.,English,ENTC,student,,FAC_BUILDING,Maintenance Supervisor,medium,no,
+10,The watchman at Gate 2 was rude to me and did not let me in even after I showed my ID card.,English,CSE,student,Security Guard,SEC_GUARD,Security Head,medium,yes,
+11,The security guard sleeps at the gate at night and visitors enter without any entry in the register.,English,IT,student,Security Guard,SEC_GUARD,Security Head,medium,yes,
+12,A guard asked me for money to allow my bike inside the campus.,English,CSE,student,Security Guard,SEC_GUARD,Security Head,high,yes,Serious: bribery
+13,The student section clerk refused to help me and told me to come back tomorrow for the fifth time.,English,ENTC,student,Student Section Clerk,SSEC_STAFF,Student Section In-charge,medium,yes,
+14,My scholarship form has been stuck in the student section for 3 weeks and nobody replies.,English,IT,student,,SSEC_STAFF,Student Section In-charge,medium,no,No person named
+15,My ID card has the wrong name spelling and it was not corrected after two requests.,English,CSE,student,,SSEC_ID,Student Section In-charge,medium,no,
+16,I lost my ID card and need a duplicate. How do I apply?,English,IT,student,,SSEC_ID,Student Section In-charge,low,no,"Request, not a complaint"
+17,My ID card does not open the library gate scanner.,English,ENTC,student,,SSEC_ID,Student Section In-charge,low,no,
+18,Our class teacher of CSE-A does not answer students' doubts and avoids meeting us.,English,CSE,student,Class Teacher,FAC_TEACHER,HOD,medium,yes,Handler is HOD CSE
+19,A faculty member comes 20 minutes late to every lecture and finishes the syllabus in a hurry.,English,IT,student,Faculty,FAC_TEACHER,HOD,medium,yes,Handler is HOD IT
+20,A faculty member made insulting remarks about a student in front of the whole class.,English,ENTC,student,Faculty,FAC_TEACHER,HOD,high,yes,Serious conduct
+21,I am a faculty member. My HOD changes my timetable without telling me and does not listen to my concerns.,English,CSE,faculty,HOD,HOD_COMPLAINT,Dean Academics,medium,yes,Must skip the HOD
+22,Our final-year project group has been waiting two months for a reply from our HOD.,English,IT,student,HOD,HOD_COMPLAINT,Dean Academics,medium,yes,Must skip the HOD
+23,I am a lab assistant. The lab in-charge gives me work outside my duties and shouts at staff.,English,CSE,staff,Lab In-charge,STAFF_SUPERIOR,HOD,medium,yes,Manager of Lab In-charge is the HOD
+24,What is the minimum CGPA needed to sit for the next company drive?,English,CSE,student,,PLC,Placement Coordinator,low,no,Can be answered by the FAQ assistant
+25,My name was missing from the shortlist of a company drive even though I meet the criteria.,English,IT,student,,PLC,Placement Coordinator,medium,no,
+26,Which documents should I bring for the on-campus drive registration?,English,ENTC,student,,PLC,Placement Coordinator,low,no,Can be answered by the FAQ assistant
+27,The pre-placement talk was announced only one hour before and many students missed it.,English,CSE,student,,PLC,Placement Coordinator,medium,no,
+28,Something is wrong near the cafeteria.,English,IT,student,,OTHER,Admin Officer,low,no,Unclear: should ask for details
+29,The geyser in boys hostel block C has not worked for 10 days.,English,CSE,student,,HOSTEL,Warden,medium,no,
+30,The warden does not listen to hostel complaints and shouts at students.,English,ENTC,student,Warden,HOSTEL,Admin Officer,medium,yes,Must skip the Warden
+31,ब्लॉक सी की लाइब्रेरी में सुबह से वाई-फाई बंद है।,Hindi,CSE,student,,FAC_WIFI,IT Head,medium,no,
+32,दूसरी मंज़िल के वॉशरूम में पानी नहीं आ रहा है।,Hindi,IT,student,,FAC_WATER,Maintenance Supervisor,high,no,
+33,कक्षा A-201 में पंखे और बल्ब खराब हैं।,Hindi,ENTC,student,,FAC_BUILDING,Maintenance Supervisor,medium,no,
+34,कंप्यूटर लैब में तीन कंप्यूटर चालू नहीं हो रहे हैं।,Hindi,IT,student,,FAC_LAB,Lab In-charge,medium,no,
+35,गेट पर तैनात गार्ड ने मुझसे बदतमीज़ी से बात की।,Hindi,CSE,student,Security Guard,SEC_GUARD,Security Head,medium,yes,
+36,स्टूडेंट सेक्शन का कर्मचारी बार-बार चक्कर लगवाता है और काम नहीं करता।,Hindi,IT,student,Student Section Clerk,SSEC_STAFF,Student Section In-charge,medium,yes,
+37,"मेरे आईडी कार्ड पर फोटो गलत छपी है, कृपया सुधार करें।",Hindi,ENTC,student,,SSEC_ID,Student Section In-charge,low,no,
+38,हमारे क्लास टीचर कक्षा में पढ़ाते नहीं हैं और सवाल पूछने पर नाराज़ हो जाते हैं।,Hindi,CSE,student,Class Teacher,FAC_TEACHER,HOD,medium,yes,
+39,प्लेसमेंट के लिए आवश्यक न्यूनतम सीजीपीए कितना है?,Hindi,IT,student,,PLC,Placement Coordinator,low,no,Can be answered by the FAQ assistant
+40,एचओडी हमारी शिकायतें नहीं सुनते हैं।,Hindi,CSE,student,HOD,HOD_COMPLAINT,Dean Academics,medium,yes,Must skip the HOD
+41,वसतिगृहातील खोली क्रमांक १०२ मध्ये वाय-फाय खूप हळू चालते.,Marathi,IT,student,,FAC_WIFI,IT Head,low,no,
+42,ब्लॉक ए मधील स्वच्छतागृहात पाणी येत नाही.,Marathi,CSE,student,,FAC_WATER,Maintenance Supervisor,high,no,
+43,वर्गातील खुर्च्या आणि पंखे तुटलेले आहेत.,Marathi,ENTC,student,,FAC_BUILDING,Maintenance Supervisor,medium,no,
+44,लॅबमधील प्रोजेक्टर चालू होत नाही.,Marathi,CSE,faculty,,FAC_LAB,Lab In-charge,medium,no,
+45,गेटवरील वॉचमन मला आत सोडत नाही आणि उद्धटपणे बोलतो.,Marathi,IT,student,Security Guard,SEC_GUARD,Security Head,medium,yes,
+46,स्टुडंट सेक्शनमधील कर्मचारी फॉर्म घेत नाहीत आणि सहकार्य करत नाहीत.,Marathi,ENTC,student,Student Section Clerk,SSEC_STAFF,Student Section In-charge,medium,yes,
+47,"माझे आयडी कार्ड अजून मिळाले नाही, अर्ज करून एक महिना झाला.",Marathi,CSE,student,,SSEC_ID,Student Section In-charge,medium,no,
+48,आमचे वर्गशिक्षक आमच्या शंका ऐकून घेत नाहीत.,Marathi,IT,student,Class Teacher,FAC_TEACHER,HOD,medium,yes,
+49,कंपनी ड्राइव्हसाठी नोंदणीची शेवटची तारीख कोणती आहे?,Marathi,ENTC,student,,PLC,Placement Coordinator,low,no,Can be answered by the FAQ assistant
+50,विभागप्रमुख आमच्या प्रकल्प गटाचे ऐकत नाहीत आणि दोन महिने उत्तर देत नाहीत.,Marathi,CSE,student,HOD,HOD_COMPLAINT,Dean Academics,medium,yes,Must skip the HOD
