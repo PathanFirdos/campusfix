@@ -1,7 +1,7 @@
-# CampusFix: local services. For now only the database.
-# Start:   docker compose up -d
-# Stop:    docker compose down
-# Reset DB (deletes all data, re-runs db/schema.sql):  docker compose down -v
+# CampusFix: local services.
+# Start everything:        docker compose up -d --build
+# Stop:                    docker compose down
+# Reset DB (deletes data): docker compose down -v
 services:
   db:
     image: pgvector/pgvector:pg16
@@ -21,6 +21,20 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  ai-service:
+    build: ./ai-service
+    container_name: campusfix-ai
+    environment:
+      # inside Docker the database host is "db", not localhost
+      DATABASE_URL: postgresql://${POSTGRES_USER:-campusfix}:${POSTGRES_PASSWORD:-campusfix}@db:5432/${POSTGRES_DB:-campusfix}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
 
 volumes:
   pgdata:
