@@ -1,0 +1,28 @@
+﻿id,name,role,department,reports_to_id
+1,Demo Director,Director,Management,
+2,Demo Principal,Principal,Administration,1
+3,Demo Dean Academics,Dean Academics,Administration,2
+4,Demo Registrar,Registrar,Administration,2
+5,Demo Admin Officer,Admin Officer,Administration,4
+6,Demo Warden,Warden,Hostel,5
+7,Demo Maintenance Supervisor,Maintenance Supervisor,Facilities,5
+8,Demo IT Head,IT Head,IT Services,5
+9,Demo Security Head,Security Head,Security,5
+10,Demo Guard Gate 1,Security Guard,Security,9
+11,Demo Guard Gate 2,Security Guard,Security,9
+12,Demo Student Section In-charge,Student Section In-charge,Student Section,4
+13,Demo Student Section Clerk 1,Student Section Clerk,Student Section,12
+14,Demo Student Section Clerk 2,Student Section Clerk,Student Section,12
+15,Demo T&P Head,Training and Placement Head,Placement,2
+16,Demo Placement Coordinator,Placement Coordinator,Placement,15
+17,Demo HOD CSE,HOD,CSE,3
+18,Demo HOD IT,HOD,IT,3
+19,Demo HOD ENTC,HOD,ENTC,3
+20,Demo Lab In-charge CSE,Lab In-charge,CSE,17
+21,Demo Lab In-charge IT,Lab In-charge,IT,18
+22,Demo Class Teacher CSE-A,Class Teacher,CSE,17
+23,Demo Faculty CSE 1,Faculty,CSE,17
+24,Demo Class Teacher IT-A,Class Teacher,IT,18
+25,Demo Faculty IT 1,Faculty,IT,18
+26,Demo Faculty ENTC 1,Faculty,ENTC,19
+27,Demo Lab Assistant CSE,Lab Assistant,CSE,20

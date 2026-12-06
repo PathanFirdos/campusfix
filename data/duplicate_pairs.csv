@@ -1,0 +1,31 @@
+﻿pair_id,text_a,text_b,is_duplicate
+1,Wi-Fi is down in the Block B library.,There has been no internet in the library of Block B since morning.,1
+2,No water is coming in the second floor washroom of Block A.,The 2nd floor washroom in Block A has no water supply.,1
+3,The ceiling fan in room B-302 is not working.,Fan in B 302 is broken.,1
+4,The projector in A-105 is not working.,A-105 classroom projector is dead.,1
+5,Computers in the CSE lab are not starting.,The computers in the computer lab (CSE) will not switch on.,1
+6,The guard at Gate 2 was rude to me.,The watchman at gate number 2 misbehaved with me.,1
+7,The name is spelled wrong on my ID card.,My ID card has the wrong spelling of my name.,1
+8,The corridor light near the library is off.,The library corridor is dark because the light is not working.,1
+9,The geyser in boys hostel block C is broken.,There is no hot water in block C of the boys hostel because the geyser does not work.,1
+10,The student section staff is not helping students.,Staff in the student section do not cooperate and keep sending us back.,1
+11,ब्लॉक सी में वाई-फाई बंद है।,Wi-Fi is not working in Block C.,1
+12,वर्गातील पंखे बंद आहेत.,The fans in the classroom are not working.,1
+13,Water is leaking from the canteen tap.,The tap near the canteen is leaking.,1
+14,What CGPA is needed to sit for placements?,What is the minimum CGPA for the placement drives?,1
+15,Until when can I register for the company drive?,What is the last date for company drive registration?,1
+16,The AC in the library is not cooling.,Library air conditioner is not working properly.,1
+17,The door of the Block D washroom is broken.,The Block D washroom door will not lock because it is broken.,1
+18,Hostel Wi-Fi becomes very slow in the evening.,Internet in the hostel is very slow every night.,1
+19,The guard sleeps at the gate at night.,The watchman is always asleep at the gate during the night shift.,1
+20,The AC in the IT lab has stopped working.,IT lab air conditioner is not working.,1
+21,Wi-Fi is down in the Block B library.,Wi-Fi is down in the Block C library.,0
+22,No water on the second floor of Block A.,No water on the third floor of Block A.,0
+23,The fan in room B-302 is broken.,The fan in room A-105 is broken.,0
+24,Computers in the CSE lab are not starting.,Computers in the IT lab are not starting.,0
+25,The guard at Gate 2 was rude to me.,The guard at Gate 1 was rude to me.,0
+26,The name is spelled wrong on my ID card.,My ID card does not open the library scanner.,0
+27,Water is leaking from the canteen tap.,Water is leaking from a pipe in the hostel bathroom.,0
+28,A guard asked me for money to let my bike in.,A guard did not let me in without my ID card.,0
+29,A faculty member comes late to every lecture.,A faculty member does not answer students' doubts.,0
+30,What CGPA is needed for the placement drive?,The pre-placement talk was announced very late.,0
