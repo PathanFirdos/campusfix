@@ -1,0 +1,17 @@
+﻿id,language,text,expected_category,got_category,category_ok,expected_about,got_about,about_ok,expected_handler,got_handler,handler_ok,expected_priority,got_priority,priority_ok,fallback
+3,English,There is no water in the washroom on the second floor of Block A.,FAC_WATER,FAC_WATER,True,,,True,Maintenance Supervisor,Maintenance Supervisor,True,high,high,True,False
+6,English,The benches in room A-105 are broken and students are getting hurt.,FAC_BUILDING,FAC_BUILDING,True,,,True,Maintenance Supervisor,Maintenance Supervisor,True,high,high,True,False
+9,English,The corridor light near the library has been off for a week and it is dark at night.,FAC_BUILDING,FAC_BUILDING,True,,,True,Maintenance Supervisor,Maintenance Supervisor,True,medium,low,False,False
+12,English,A guard asked me for money to allow my bike inside the campus.,SEC_GUARD,SEC_GUARD,True,Security Guard,Security Guard,True,Security Head,Security Head,True,high,high,True,False
+15,English,My ID card has the wrong name spelling and it was not corrected after two requests.,SSEC_ID,SSEC_ID,True,,,True,Student Section In-charge,Student Section In-charge,True,medium,low,False,False
+18,English,Our class teacher of CSE-A does not answer students' doubts and avoids meeting us.,FAC_TEACHER,FAC_TEACHER,True,Class Teacher,Class Teacher,True,HOD,HOD,True,medium,medium,True,False
+21,English,I am a faculty member. My HOD changes my timetable without telling me and does not listen to my concerns.,HOD_COMPLAINT,STAFF_SUPERIOR,False,HOD,HOD,True,Dean Academics,Dean Academics,True,medium,medium,True,False
+24,English,What is the minimum CGPA needed to sit for the next company drive?,PLC,PLC,True,,,True,Placement Coordinator,Placement Coordinator,True,low,low,True,False
+27,English,The pre-placement talk was announced only one hour before and many students missed it.,PLC,PLC,True,,,True,Placement Coordinator,Placement Coordinator,True,medium,medium,True,False
+30,English,The warden does not listen to hostel complaints and shouts at students.,HOSTEL,HOSTEL,True,Warden,Warden,True,Admin Officer,Admin Officer,True,medium,medium,True,False
+33,Hindi,कक्षा A-201 में पंखे और बल्ब खराब हैं।,FAC_BUILDING,FAC_BUILDING,True,,,True,Maintenance Supervisor,Maintenance Supervisor,True,medium,medium,True,False
+36,Hindi,स्टूडेंट सेक्शन का कर्मचारी बार-बार चक्कर लगवाता है और काम नहीं करता।,SSEC_STAFF,SSEC_STAFF,True,Student Section Clerk,Student Section Clerk,True,Student Section In-charge,Student Section In-charge,True,medium,medium,True,False
+39,Hindi,प्लेसमेंट के लिए आवश्यक न्यूनतम सीजीपीए कितना है?,PLC,PLC,True,,,True,Placement Coordinator,Placement Coordinator,True,low,low,True,False
+42,Marathi,ब्लॉक ए मधील स्वच्छतागृहात पाणी येत नाही.,FAC_WATER,FAC_WATER,True,,,True,Maintenance Supervisor,Maintenance Supervisor,True,high,high,True,False
+45,Marathi,गेटवरील वॉचमन मला आत सोडत नाही आणि उद्धटपणे बोलतो.,SEC_GUARD,SEC_GUARD,True,Security Guard,Security Guard,True,Security Head,Security Head,True,medium,medium,True,False
+48,Marathi,आमचे वर्गशिक्षक आमच्या शंका ऐकून घेत नाहीत.,FAC_TEACHER,FAC_TEACHER,True,Class Teacher,Class Teacher,True,HOD,HOD,True,medium,medium,True,False
