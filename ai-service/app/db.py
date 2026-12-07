@@ -18,20 +18,15 @@ def get_cursor():
         conn.close()
 
 
-def find_person_by_role(role: str, department: str | None = None):
-    """Return the first org chart person with this role (same department if given)."""
+def load_org() -> list[dict]:
+    """The whole org chart (about 30 rows, so loading it each time is fine for now)."""
     with get_cursor() as cur:
-        if department:
-            cur.execute(
-                "SELECT id, name, role, department FROM org_chart "
-                "WHERE role = %s AND department = %s ORDER BY id LIMIT 1",
-                (role, department),
-            )
-            row = cur.fetchone()
-            if row:
-                return row
-        cur.execute(
-            "SELECT id, name, role, department FROM org_chart WHERE role = %s ORDER BY id LIMIT 1",
-            (role,),
-        )
-        return cur.fetchone()
+        cur.execute("SELECT id, name, role, department, reports_to_id FROM org_chart ORDER BY id")
+        return [dict(r) for r in cur.fetchall()]
+
+
+def load_categories() -> dict[str, dict]:
+    with get_cursor() as cur:
+        cur.execute("SELECT category_code, description, complaint_type, first_handler_role, "
+                    "deadline_hours, anonymous_allowed FROM categories")
+        return {r["category_code"]: dict(r) for r in cur.fetchall()}

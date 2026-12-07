@@ -1,9 +1,9 @@
 from fastapi import FastAPI, HTTPException
 
-from app import db
+from app import classifier, db, routing
 from app.schemas import RouteRequest, RouteResponse
 
-app = FastAPI(title="CampusFix AI service", version="0.1.0")
+app = FastAPI(title="CampusFix AI service", version="0.3.0")
 
 
 @app.get("/health")
@@ -24,20 +24,48 @@ def health_db():
 
 @app.post("/route", response_model=RouteResponse)
 def route(req: RouteRequest):
-    """STUB: always answers with the Admin Officer.
+    """Classify the complaint (LLM), then find the handler (org chart rule).
 
-    The real routing (LangGraph agent, org chart rule, duplicates) replaces this next.
-    The response shape already matches the API contract, so the gateway can be built now.
+    If the caller already knows the category (`category_code`), the LLM is skipped.
+    Still to come: duplicate detection.
     """
     try:
-        handler = db.find_person_by_role("Admin Officer")
+        org = db.load_org()
+        categories = db.load_categories()
     except Exception as exc:
         raise HTTPException(status_code=503, detail=f"Database not available: {exc}")
 
+    if req.category_code:
+        cls = classifier.Classification(
+            category_code=req.category_code, about_role=None, priority="low",
+            needs_clarification=False, clarification_question=None,
+            reasoning="Category given by the caller.",
+        )
+    else:
+        roles = sorted({p["role"] for p in org})
+        cls = classifier.classify_complaint(req.text, req.language, req.department, categories, roles)
+
+    about_role = req.about_role or cls.about_role  # the caller's value wins
+    result = routing.resolve_handler(
+        org, categories, cls.category_code,
+        department=req.department,
+        about_role=about_role,
+        submitter_org_id=req.submitter_org_id,
+        skip_levels=req.skip_levels,
+    )
+
+    needs = cls.needs_clarification or result.needs_clarification
+    question = cls.clarification_question
+    if result.needs_clarification and not question:
+        question = "Can you tell us who this complaint is about, or give more details?"
+
     return RouteResponse(
-        category_code="OTHER",
-        handler_org_id=handler["id"] if handler else None,
-        handler_role=handler["role"] if handler else None,
-        priority="low",
-        reasoning="Stub answer: every complaint goes to the Admin Officer until the routing agent is built.",
+        category_code=cls.category_code,
+        handler_org_id=result.handler["id"] if result.handler else None,
+        handler_role=result.handler["role"] if result.handler else None,
+        about_org_id=result.about["id"] if result.about else None,
+        priority=cls.priority,
+        needs_clarification=needs,
+        clarification_question=question if needs else None,
+        reasoning=f"{cls.reasoning} {result.reason}".strip(),
     )

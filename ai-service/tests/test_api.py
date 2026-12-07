@@ -2,8 +2,15 @@ from fastapi.testclient import TestClient
 
 from app import db
 from app.main import app
+from tests.data_loader import load_categories_csv, load_org_csv
 
 client = TestClient(app)
+
+
+def use_csv_data(monkeypatch):
+    """Replace the database with the demo CSV data."""
+    monkeypatch.setattr(db, "load_org", load_org_csv)
+    monkeypatch.setattr(db, "load_categories", load_categories_csv)
 
 
 def test_health():
@@ -17,24 +24,61 @@ def test_route_rejects_missing_text():
     assert r.status_code == 422
 
 
+def test_route_rejects_bad_skip_levels():
+    r = client.post("/route", json={"text": "test complaint", "skip_levels": 9})
+    assert r.status_code == 422
+
+
 def test_route_matches_contract(monkeypatch):
-    # No real database needed: replace the lookup with a fake person.
-    monkeypatch.setattr(
-        db, "find_person_by_role",
-        lambda role, department=None: {"id": 5, "name": "Demo Admin Officer", "role": role, "department": "Administration"},
-    )
-    r = client.post("/route", json={"text": "No water in Block A washroom", "department": "CSE"})
+    use_csv_data(monkeypatch)
+    r = client.post("/route", json={"text": "No water in Block A washroom", "department": "CSE",
+                                    "category_code": "FAC_WATER"})
     assert r.status_code == 200
     body = r.json()
     for key in ["category_code", "handler_org_id", "handler_role", "priority",
                 "duplicate_of", "duplicate_group_id", "needs_clarification", "reasoning"]:
         assert key in body
-    assert body["handler_org_id"] == 5
+    assert body["handler_role"] == "Maintenance Supervisor"
+
+
+def test_route_hod_complaint_skips_the_hod(monkeypatch):
+    use_csv_data(monkeypatch)
+    r = client.post("/route", json={"text": "HOD does not listen to us", "department": "CSE",
+                                    "category_code": "HOD_COMPLAINT", "about_role": "HOD"})
+    body = r.json()
+    assert body["handler_role"] == "Dean Academics"
+    assert body["about_org_id"] != body["handler_org_id"]
 
 
 def test_route_returns_503_when_database_down(monkeypatch):
-    def broken(role, department=None):
+    def broken():
         raise RuntimeError("no database")
-    monkeypatch.setattr(db, "find_person_by_role", broken)
+    monkeypatch.setattr(db, "load_org", broken)
     r = client.post("/route", json={"text": "Wi-Fi is down"})
     assert r.status_code == 503
+
+
+def test_route_uses_the_classifier_when_no_category_is_given(monkeypatch):
+    from app import classifier
+    use_csv_data(monkeypatch)
+    monkeypatch.setattr(
+        classifier, "classify_complaint",
+        lambda *a, **k: classifier.Classification("HOD_COMPLAINT", "HOD", "medium", False, None, "fake"),
+    )
+    r = client.post("/route", json={"text": "HOD does not listen to us", "department": "CSE"})
+    body = r.json()
+    assert r.status_code == 200
+    assert body["category_code"] == "HOD_COMPLAINT"
+    assert body["handler_role"] == "Dean Academics"
+    assert body["priority"] == "medium"
+
+
+def test_route_skips_the_classifier_when_category_is_given(monkeypatch):
+    from app import classifier
+    use_csv_data(monkeypatch)
+
+    def must_not_be_called(*a, **k):
+        raise AssertionError("classifier should not run")
+    monkeypatch.setattr(classifier, "classify_complaint", must_not_be_called)
+    r = client.post("/route", json={"text": "No water in Block A", "category_code": "FAC_WATER", "department": "CSE"})
+    assert r.status_code == 200 and r.json()["handler_role"] == "Maintenance Supervisor"

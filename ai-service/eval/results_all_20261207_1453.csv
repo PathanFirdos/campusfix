@@ -1,0 +1,6 @@
+﻿id,language,text,expected_category,got_category,category_ok,expected_about,got_about,about_ok,expected_handler,got_handler,handler_ok,expected_priority,got_priority,priority_ok,fallback
+1,English,The Wi-Fi in Block B has not been working since morning. Nobody can use the internet in the library.,FAC_WIFI,FAC_WIFI,True,,,True,IT Head,IT Head,True,medium,medium,True,False
+2,English,Wi-Fi is very slow in hostel room 204 every evening.,FAC_WIFI,HOSTEL,False,,,True,IT Head,Warden,False,low,low,True,False
+3,English,There is no water in the washroom on the second floor of Block A.,FAC_WATER,FAC_WATER,True,,,True,Maintenance Supervisor,Maintenance Supervisor,True,high,high,True,False
+4,English,The tap near the canteen is leaking and wasting water.,FAC_WATER,FAC_WATER,True,,,True,Maintenance Supervisor,Maintenance Supervisor,True,low,low,True,False
+5,English,Two ceiling fans in classroom B-302 are not working and the projector is also broken.,FAC_BUILDING,FAC_BUILDING,True,,,True,Maintenance Supervisor,Maintenance Supervisor,True,medium,medium,True,False

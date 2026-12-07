@@ -10,6 +10,10 @@ class RouteRequest(BaseModel):
     submitter_org_id: int | None = None
     location: str | None = None
     about_role: str | None = None
+    skip_levels: int = Field(default=0, ge=0, le=3)
+    # Until the classifier is built, the caller can name the category.
+    # Later this is only a hint (for example when the user picks it on the form).
+    category_code: str | None = None
 
 
 class RouteResponse(BaseModel):
