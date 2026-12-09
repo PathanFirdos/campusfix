@@ -28,3 +28,4 @@ class RouteResponse(BaseModel):
     needs_clarification: bool = False
     clarification_question: str | None = None
     reasoning: str
+    trace: list[str] = []  # the steps the agent took, in order
