@@ -1,0 +1,2 @@
+-r ../ai-service/requirements.txt
+mcp<2
