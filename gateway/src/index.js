@@ -62,6 +62,7 @@ app.get("/me", requireAuth, (req, res) => {
 
 app.use("/complaints", require("./routes/complaints"));
 app.use("/handler", require("./routes/handler"));
+app.use("/handler", require("./routes/handlerStatus"));
 
 const PORT = Number(process.env.GATEWAY_PORT || 3000);
 if (require.main === module) {
