@@ -64,6 +64,7 @@ app.use("/complaints", require("./routes/complaints"));
 app.use("/handler", require("./routes/handler"));
 app.use("/handler", require("./routes/handlerStatus"));
 app.use("/complaints", require("./routes/reporterConfirm"));
+app.use("/admin", require("./routes/admin"));
 
 const PORT = Number(process.env.GATEWAY_PORT || 3000);
 if (require.main === module) {
