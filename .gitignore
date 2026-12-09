@@ -23,3 +23,8 @@ target/
 # editor / OS
 .vscode/
 .DS_Store
+# model downloads: large, and downloaded when needed
+%CD%/
+**/%CD%/
+hf_cache/
+**/hf_cache/

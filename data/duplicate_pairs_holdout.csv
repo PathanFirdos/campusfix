@@ -1,0 +1,25 @@
+﻿pair_id,text_a,text_b,is_duplicate
+101,wifi not working in lab 3,Lab 3 has no internet connection,1
+102,Fan in classroom A-201 is making a loud noise,Loud noise from the ceiling fan in A-201,1
+103,Water cooler near the library is not giving cold water,No cold water from the water cooler by the library,1
+104,toilet in block c ground floor is blocked,Block C ground floor washroom is clogged,1
+105,Projector in the seminar hall is not working,Seminar hall projector not turning on,1
+106,mess food was cold and stale today,Stale and cold food served in the hostel mess,1
+107,Block B me paani nahi aa raha,No water supply in Block B,1
+108,लाइब्रेरी में एसी खराब है,The AC in the library is not working,1
+109,वर्गातील बल्ब बंद आहेत,The bulbs in the classroom are not working,1
+110,ID card scanner at the main gate is not reading cards,Main gate ID scanner is not working for students,1
+111,Library printer is out of paper and ink,No paper or ink in the printer at the library,1
+112,Parking area has no lights at night,It is completely dark in the parking lot at night,1
+113,Guard at Gate 1 did not allow visitors even with permission,Gate 1 security refused my guest entry although I had permission,1
+114,Wifi password for the hostel is not working,"Cannot connect to hostel Wi-Fi, password rejected",1
+115,Wi-Fi is down in Block A,Wi-Fi is down in Block D,0
+116,No water in the washroom on the first floor of Block B,No water in the washroom on the ground floor of Block B,0
+117,Projector is broken in room A-105,Projector is broken in room B-210,0
+118,Computers are not working in the IT lab,Computers are not working in the ENTC lab,0
+119,The guard at Gate 3 was rude to me,The guard at Gate 1 was rude to me,0
+120,The AC in the library is not working,The AC in the canteen is not working,0
+121,Wi-Fi is very slow in the evenings,Wi-Fi password is not working,0
+122,The bench in the classroom is broken,The fan in the classroom is broken,0
+123,My ID card has the wrong photo,My ID card has not been issued for one month,0
+124,When does placement drive registration close?,My name is missing from the placement shortlist,0

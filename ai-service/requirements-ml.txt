@@ -1,0 +1,5 @@
+# Extra packages for duplicate detection. Install on your laptop with:
+#   pip install -r requirements-ml.txt
+# Not used by the Docker image yet (it is large). Without it, /route still works and
+# the duplicate check is skipped with a note in "reasoning".
+sentence-transformers>=3.0
