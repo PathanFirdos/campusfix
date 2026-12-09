@@ -1,0 +1,35 @@
+﻿id,language,text,expected_category,got_category,category_ok,expected_about,got_about,about_ok,expected_handler,got_handler,handler_ok,expected_priority,got_priority,priority_ok,fallback
+1,English,The Wi-Fi in Block B has not been working since morning. Nobody can use the internet in the library.,FAC_WIFI,FAC_WIFI,True,,,True,IT Head,IT Head,True,medium,medium,True,False
+2,English,Wi-Fi is very slow in hostel room 204 every evening.,FAC_WIFI,HOSTEL,False,,,True,IT Head,Warden,False,low,medium,False,False
+4,English,The tap near the canteen is leaking and wasting water.,FAC_WATER,FAC_WATER,True,,,True,Maintenance Supervisor,Maintenance Supervisor,True,low,low,True,False
+5,English,Two ceiling fans in classroom B-302 are not working and the projector is also broken.,FAC_BUILDING,FAC_BUILDING,True,,,True,Maintenance Supervisor,Maintenance Supervisor,True,medium,medium,True,False
+7,English,"Computers 5, 8 and 12 in the CSE lab are not turning on.",FAC_LAB,FAC_LAB,True,,,True,Lab In-charge,Lab In-charge,True,medium,medium,True,False
+8,English,The AC in the IT lab is not working and the equipment is overheating.,FAC_LAB,FAC_LAB,True,,,True,Lab In-charge,Lab In-charge,True,high,high,True,False
+10,English,The watchman at Gate 2 was rude to me and did not let me in even after I showed my ID card.,SEC_GUARD,SEC_GUARD,True,Security Guard,Security Guard,True,Security Head,Security Head,True,medium,medium,True,False
+11,English,The security guard sleeps at the gate at night and visitors enter without any entry in the register.,SEC_GUARD,SEC_GUARD,True,Security Guard,Security Guard,True,Security Head,Security Head,True,medium,high,False,False
+13,English,The student section clerk refused to help me and told me to come back tomorrow for the fifth time.,SSEC_STAFF,SSEC_STAFF,True,Student Section Clerk,Student Section Clerk,True,Student Section In-charge,Student Section In-charge,True,medium,medium,True,False
+14,English,My scholarship form has been stuck in the student section for 3 weeks and nobody replies.,SSEC_STAFF,SSEC_STAFF,True,,Student Section Clerk,False,Student Section In-charge,Student Section In-charge,True,medium,medium,True,False
+16,English,I lost my ID card and need a duplicate. How do I apply?,SSEC_ID,SSEC_ID,True,,,True,Student Section In-charge,Student Section In-charge,True,low,low,True,False
+17,English,My ID card does not open the library gate scanner.,SSEC_ID,SSEC_ID,True,,,True,Student Section In-charge,Student Section In-charge,True,low,low,True,False
+19,English,A faculty member comes 20 minutes late to every lecture and finishes the syllabus in a hurry.,FAC_TEACHER,FAC_TEACHER,True,Faculty,Faculty,True,HOD,HOD,True,medium,medium,True,False
+20,English,A faculty member made insulting remarks about a student in front of the whole class.,FAC_TEACHER,FAC_TEACHER,True,Faculty,Faculty,True,HOD,HOD,True,high,high,True,False
+22,English,Our final-year project group has been waiting two months for a reply from our HOD.,HOD_COMPLAINT,HOD_COMPLAINT,True,HOD,HOD,True,Dean Academics,Dean Academics,True,medium,medium,True,False
+23,English,I am a lab assistant. The lab in-charge gives me work outside my duties and shouts at staff.,STAFF_SUPERIOR,STAFF_SUPERIOR,True,Lab In-charge,Lab In-charge,True,HOD,HOD,True,medium,medium,True,False
+25,English,My name was missing from the shortlist of a company drive even though I meet the criteria.,PLC,PLC,True,,Placement Coordinator,False,Placement Coordinator,Training and Placement Head,False,medium,medium,True,False
+26,English,Which documents should I bring for the on-campus drive registration?,PLC,PLC,True,,,True,Placement Coordinator,Placement Coordinator,True,low,low,True,False
+28,English,Something is wrong near the cafeteria.,OTHER,OTHER,True,,,True,Admin Officer,Admin Officer,True,low,low,True,False
+29,English,The geyser in boys hostel block C has not worked for 10 days.,HOSTEL,HOSTEL,True,,Warden,False,Warden,Admin Officer,False,medium,medium,True,False
+31,Hindi,ब्लॉक सी की लाइब्रेरी में सुबह से वाई-फाई बंद है।,FAC_WIFI,FAC_WIFI,True,,,True,IT Head,IT Head,True,medium,medium,True,False
+32,Hindi,दूसरी मंज़िल के वॉशरूम में पानी नहीं आ रहा है।,FAC_WATER,FAC_WATER,True,,,True,Maintenance Supervisor,Maintenance Supervisor,True,high,high,True,False
+34,Hindi,कंप्यूटर लैब में तीन कंप्यूटर चालू नहीं हो रहे हैं।,FAC_LAB,FAC_LAB,True,,Lab In-charge,False,Lab In-charge,HOD,False,medium,medium,True,False
+35,Hindi,गेट पर तैनात गार्ड ने मुझसे बदतमीज़ी से बात की।,SEC_GUARD,SEC_GUARD,True,Security Guard,Security Guard,True,Security Head,Security Head,True,medium,medium,True,False
+37,Hindi,"मेरे आईडी कार्ड पर फोटो गलत छपी है, कृपया सुधार करें।",SSEC_ID,SSEC_ID,True,,,True,Student Section In-charge,Student Section In-charge,True,low,low,True,False
+38,Hindi,हमारे क्लास टीचर कक्षा में पढ़ाते नहीं हैं और सवाल पूछने पर नाराज़ हो जाते हैं।,FAC_TEACHER,FAC_TEACHER,True,Class Teacher,Class Teacher,True,HOD,HOD,True,medium,medium,True,False
+40,Hindi,एचओडी हमारी शिकायतें नहीं सुनते हैं।,HOD_COMPLAINT,HOD_COMPLAINT,True,HOD,HOD,True,Dean Academics,Dean Academics,True,medium,medium,True,False
+41,Marathi,वसतिगृहातील खोली क्रमांक १०२ मध्ये वाय-फाय खूप हळू चालते.,FAC_WIFI,HOSTEL,False,,,True,IT Head,Warden,False,low,medium,False,False
+43,Marathi,वर्गातील खुर्च्या आणि पंखे तुटलेले आहेत.,FAC_BUILDING,FAC_BUILDING,True,,,True,Maintenance Supervisor,Maintenance Supervisor,True,medium,medium,True,False
+44,Marathi,लॅबमधील प्रोजेक्टर चालू होत नाही.,FAC_LAB,FAC_BUILDING,False,,,True,Lab In-charge,Maintenance Supervisor,False,medium,medium,True,False
+46,Marathi,स्टुडंट सेक्शनमधील कर्मचारी फॉर्म घेत नाहीत आणि सहकार्य करत नाहीत.,SSEC_STAFF,SSEC_STAFF,True,Student Section Clerk,Student Section Clerk,True,Student Section In-charge,Student Section In-charge,True,medium,medium,True,False
+47,Marathi,"माझे आयडी कार्ड अजून मिळाले नाही, अर्ज करून एक महिना झाला.",SSEC_ID,SSEC_ID,True,,Student Section Clerk,False,Student Section In-charge,Student Section In-charge,True,medium,medium,True,False
+49,Marathi,कंपनी ड्राइव्हसाठी नोंदणीची शेवटची तारीख कोणती आहे?,PLC,PLC,True,,Placement Coordinator,False,Placement Coordinator,Training and Placement Head,False,low,low,True,False
+50,Marathi,विभागप्रमुख आमच्या प्रकल्प गटाचे ऐकत नाहीत आणि दोन महिने उत्तर देत नाहीत.,HOD_COMPLAINT,HOD_COMPLAINT,True,HOD,HOD,True,Dean Academics,Dean Academics,True,medium,medium,True,False
