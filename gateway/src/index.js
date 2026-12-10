@@ -6,6 +6,7 @@ const express = require("express");
 const bcrypt = require("bcryptjs");
 const { pool } = require("./db");
 const { signToken, requireAuth } = require("./auth");
+const { loginLimiter } = require("./rateLimit");
 
 const app = express();
 app.use(express.json({ limit: "100kb" }));
@@ -22,7 +23,7 @@ app.get("/health/db", async (req, res) => {
 });
 
 // POST /auth/login   body: { "email": "...", "password": "..." }
-app.post("/auth/login", async (req, res) => {
+app.post("/auth/login", loginLimiter, async (req, res) => {
   const { email, password } = req.body || {};
   if (typeof email !== "string" || typeof password !== "string") {
     return res.status(400).json({ error: "email and password are required" });
