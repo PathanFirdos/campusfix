@@ -1,0 +1,88 @@
+# CampusFix CI: runs on every push.
+# Three jobs run in parallel:
+#   1. ai-service-tests : Postgres with pgvector, schema + demo data, then pytest
+#   2. gateway-check    : install the packages and check that every JavaScript file parses
+#   3. docker-build     : build both images (nothing is pushed anywhere)
+# No secrets are used. The tests do not call Gemini, and the embedding model is not needed.
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+jobs:
+  ai-service-tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: campusfix
+          POSTGRES_PASSWORD: campusfix
+          POSTGRES_DB: campusfix
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U campusfix -d campusfix"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://campusfix:campusfix@localhost:5432/campusfix
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: ai-service/requirements.txt
+      - name: Install Python packages
+        run: pip install -r ai-service/requirements.txt bcrypt
+      - name: Create the database tables
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f db/schema.sql
+      - name: Load the fake demo data
+        run: python db/load_seed.py
+      - name: Run the tests
+        working-directory: ai-service
+        run: python -m pytest -q
+
+  gateway-check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: gateway
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: gateway/package-lock.json
+      - name: Install packages exactly as in the lock file
+        run: npm ci
+      - name: Check that every JavaScript file parses
+        run: |
+          for f in src/*.js src/routes/*.js; do
+            node --check "$f"
+          done
+
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build the gateway image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./gateway
+          push: false
+          cache-from: type=gha,scope=gateway
+          cache-to: type=gha,scope=gateway,mode=max
+      - name: Build the AI service image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./ai-service
+          push: false
+          cache-from: type=gha,scope=ai-service
+          cache-to: type=gha,scope=ai-service,mode=max
