@@ -30,11 +30,34 @@ services:
       DATABASE_URL: postgresql://${POSTGRES_USER:-campusfix}:${POSTGRES_PASSWORD:-campusfix}@db:5432/${POSTGRES_DB:-campusfix}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      # tuned on 30 pairs; keep it the same as the value that was measured
+      DUPLICATE_THRESHOLD: ${DUPLICATE_THRESHOLD:-0.54}
+    volumes:
+      # the embedding model (about 470 MB) is downloaded once and kept here
+      - hf_models:/models
     ports:
       - "8000:8000"
     depends_on:
       db:
         condition: service_healthy
 
+  gateway:
+    build: ./gateway
+    container_name: campusfix-gateway
+    environment:
+      # inside Docker, other services are reached by their service name, not localhost
+      DATABASE_URL: postgresql://${POSTGRES_USER:-campusfix}:${POSTGRES_PASSWORD:-campusfix}@db:5432/${POSTGRES_DB:-campusfix}
+      AI_SERVICE_URL: http://ai-service:8000
+      # no default on purpose: compose stops with a message if JWT_SECRET is missing in .env
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+      ai-service:
+        condition: service_started
+
 volumes:
   pgdata:
+  hf_models:
