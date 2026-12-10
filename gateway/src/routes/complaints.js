@@ -117,7 +117,6 @@ router.post("/", requireAuth, async (req, res) => {
       affected_count: route.affected_count,
       needs_clarification: route.needs_clarification,
       clarification_question: route.clarification_question,
-      is_anonymous: isAnonymous,
       reasoning: route.reasoning,
     });
   } catch (err) {
