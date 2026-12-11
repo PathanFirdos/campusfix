@@ -7,6 +7,7 @@ const bcrypt = require("bcryptjs");
 const { pool } = require("./db");
 const { signToken, requireAuth } = require("./auth");
 const { loginLimiter } = require("./rateLimit");
+const { startRetryJob } = require("./retryRouting");
 
 const app = express();
 app.use(express.json({ limit: "100kb" }));
@@ -68,9 +69,13 @@ app.use("/complaints", require("./routes/reporterConfirm"));
 app.use("/admin", require("./routes/admin"));
 app.use("/admin", require("./routes/adminEscalations"));
 
+
 const PORT = Number(process.env.GATEWAY_PORT || 3000);
 if (require.main === module) {
-  app.listen(PORT, () => console.log(`CampusFix gateway listening on http://localhost:${PORT}`));
+    app.listen(PORT, () => {
+    console.log(`CampusFix gateway listening on http://localhost:${PORT}`);
+    startRetryJob();
+  });
 }
 
 module.exports = app; // so tests can import the app without starting the server
