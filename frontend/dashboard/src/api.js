@@ -77,3 +77,25 @@ export const changeStatus = (token, id, status, note) =>
     token,
     body: note ? { status, note } : { status },
   });
+
+// ---- Dashboard v2 ----
+export const pendingEscalations = (token) =>
+  request("/admin/escalations/pending", { token });
+
+// The id in the path is the COMPLAINT id, not the escalation id.
+export const decideEscalation = (token, complaintId, approve, note) =>
+  request(`/admin/escalations/${complaintId}/${approve ? "approve" : "reject"}`, {
+    method: "POST",
+    token,
+    body: note ? { note } : {},
+  });
+
+export const revealIdentity = (token, complaintId, reason) =>
+  request(`/admin/complaints/${complaintId}/reveal`, {
+    method: "POST",
+    token,
+    body: { reason },
+  });
+
+// No token: this endpoint is public.
+export const publicStats = () => request("/public/stats");

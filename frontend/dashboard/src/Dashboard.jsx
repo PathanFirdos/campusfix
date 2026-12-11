@@ -128,7 +128,7 @@ function ComplaintRow({ item, onChange }) {
   );
 }
 
-export default function Dashboard({ session, onSignOut }) {
+export default function Dashboard({ session, onSignOut, nav }) {
   const { token, user } = session;
   const [filter, setFilter] = useState("open");
   const [items, setItems] = useState([]);
@@ -171,6 +171,7 @@ export default function Dashboard({ session, onSignOut }) {
       <header className="topbar">
         <div className="topbar-inner">
           <span className="brand">CampusFix</span>
+          {nav}
           <div className="who">
             <span>{user.name}</span>
             <span className="role">{ROLE_LABEL[user.access_role]}</span>
