@@ -3,7 +3,7 @@
 #   1. ai-service-tests : Postgres with pgvector, schema + demo data, then pytest
 #   2. gateway-check    : install the packages and check that every JavaScript file parses
 #   3. dashboard-build  : install the packages and build the React dashboard (catches broken imports)
-#   4. docker-build     : build both images (nothing is pushed anywhere)
+#   4. docker-build     : build all three images (nothing is pushed anywhere)
 # No secrets are used. The tests do not call Gemini, and the embedding model is not needed.
 name: CI
 
@@ -104,3 +104,10 @@ jobs:
           push: false
           cache-from: type=gha,scope=ai-service
           cache-to: type=gha,scope=ai-service,mode=max
+      - name: Build the dashboard image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./frontend/dashboard
+          push: false
+          cache-from: type=gha,scope=dashboard
+          cache-to: type=gha,scope=dashboard,mode=max
