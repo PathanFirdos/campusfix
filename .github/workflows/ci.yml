@@ -1,8 +1,9 @@
 # CampusFix CI: runs on every push.
-# Three jobs run in parallel:
+# Four jobs run in parallel:
 #   1. ai-service-tests : Postgres with pgvector, schema + demo data, then pytest
 #   2. gateway-check    : install the packages and check that every JavaScript file parses
-#   3. docker-build     : build both images (nothing is pushed anywhere)
+#   3. dashboard-build  : install the packages and build the React dashboard (catches broken imports)
+#   4. docker-build     : build both images (nothing is pushed anywhere)
 # No secrets are used. The tests do not call Gemini, and the embedding model is not needed.
 name: CI
 
@@ -66,6 +67,23 @@ jobs:
           for f in src/*.js src/routes/*.js; do
             node --check "$f"
           done
+
+  dashboard-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend/dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/dashboard/package-lock.json
+      - name: Install packages exactly as in the lock file
+        run: npm ci
+      - name: Build the dashboard
+        run: npm run build
 
   docker-build:
     runs-on: ubuntu-latest
