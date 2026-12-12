@@ -28,35 +28,24 @@ export default function Login({ onLogin }) {
     <main className="centered">
       <section className="panel narrow">
         <h1>Sign in to CampusFix</h1>
-        <p className="lead">Use your college staff account.</p>
+        <p className="lead">Students and staff use the same sign-in.</p>
         <form onSubmit={handleSubmit}>
           <div className="field">
             <label htmlFor="email">Email</label>
-            <input
-              id="email"
-              type="email"
-              autoComplete="username"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
+            <input id="email" type="email" autoComplete="username" required
+              value={email} onChange={(e) => setEmail(e.target.value)} />
           </div>
           <div className="field">
             <label htmlFor="password">Password</label>
-            <input
-              id="password"
-              type="password"
-              autoComplete="current-password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
+            <input id="password" type="password" autoComplete="current-password" required
+              value={password} onChange={(e) => setPassword(e.target.value)} />
           </div>
           {error && <p className="error" role="alert">{error}</p>}
           <button className="btn primary" type="submit" disabled={busy}>
             {busy ? "Signing in" : "Sign in"}
           </button>
         </form>
+        <p className="hint back"><a href="#">Back to home</a></p>
       </section>
     </main>
   );

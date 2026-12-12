@@ -86,7 +86,7 @@ function ComplaintRow({ item, onChange }) {
       <p className="row-text">{item.text}</p>
 
       <p className="row-meta">
-        <span>{STATUS_LABEL[item.status] || item.status}</span>
+        <span className={`badge s-${item.status}`}>{STATUS_LABEL[item.status] || item.status}</span>
         <span>{PRIORITY_LABEL[item.priority] || "No priority"}</span>
         {item.location && <span>{item.location}</span>}
         {item.department && <span>{item.department} department</span>}
@@ -128,19 +128,20 @@ function ComplaintRow({ item, onChange }) {
   );
 }
 
-export default function Dashboard({ session, onSignOut, nav }) {
-  const { token, user } = session;
+export default function Dashboard({ session, onSignOut }) {
+  const { token } = session;
   const [filter, setFilter] = useState("open");
-  const [items, setItems] = useState([]);
+  const [all, setAll] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  // One request loads the list (the server sends at most 50). The tabs and counts work on it.
   const load = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
-      const data = await listComplaints(token, filter);
-      setItems(data.complaints);
+      const data = await listComplaints(token, "");
+      setAll(data.complaints);
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
         onSignOut(); // the 8-hour token expired
@@ -150,7 +151,7 @@ export default function Dashboard({ session, onSignOut, nav }) {
     } finally {
       setLoading(false);
     }
-  }, [token, filter, onSignOut]);
+  }, [token, onSignOut]);
 
   useEffect(() => {
     load();
@@ -166,52 +167,49 @@ export default function Dashboard({ session, onSignOut, nav }) {
     await load();
   }
 
+  const count = (...statuses) => all.filter((i) => statuses.includes(i.status)).length;
+  const overdue = all.filter(
+    (i) => i.due_at && !["resolved", "closed"].includes(i.status) && new Date(i.due_at).getTime() < Date.now()
+  ).length;
+  const items = filter ? all.filter((i) => i.status === filter) : all;
+
   return (
-    <div className="app">
-      <header className="topbar">
-        <div className="topbar-inner">
-          <span className="brand">CampusFix</span>
-          {nav}
-          <div className="who">
-            <span>{user.name}</span>
-            <span className="role">{ROLE_LABEL[user.access_role]}</span>
-            <button className="btn" onClick={onSignOut}>Sign out</button>
-          </div>
-        </div>
-      </header>
+    <>
+      <div className="titlebar">
+        <h1>Assigned complaints</h1>
+        <button className="btn" onClick={load} disabled={loading}>Refresh</button>
+      </div>
 
-      <main className="content">
-        <div className="titlebar">
-          <h1>Assigned complaints</h1>
-          <button className="btn" onClick={load} disabled={loading}>Refresh</button>
-        </div>
+      <div className="stats">
+        <div className="stat"><b>{count("open", "reopened")}</b><span>Need action</span></div>
+        <div className="stat"><b>{count("in_progress")}</b><span>In progress</span></div>
+        <div className={overdue > 0 ? "stat alert" : "stat"}><b>{overdue}</b><span>Overdue</span></div>
+        <div className="stat"><b>{count("escalation_pending_approval")}</b><span>Waiting for approval</span></div>
+      </div>
 
-        <nav className="filters" aria-label="Filter by status">
-          {FILTERS.map((f) => (
-            <button
-              key={f.value || "all"}
-              className={f.value === filter ? "filter active" : "filter"}
-              aria-pressed={f.value === filter}
-              onClick={() => { setFilter(f.value); setItems([]); }}
-            >
-              {f.label}
-            </button>
+      <nav className="filters" aria-label="Filter by status">
+        {FILTERS.map((f) => (
+          <button
+            key={f.value || "all"}
+            className={f.value === filter ? "filter active" : "filter"}
+            aria-pressed={f.value === filter}
+            onClick={() => setFilter(f.value)}
+          >
+            {f.label}
+          </button>
+        ))}
+      </nav>
+
+      {error && <p className="error" role="alert">{error}</p>}
+      {loading && all.length === 0 && !error && <p className="muted">Loading complaints.</p>}
+      {!loading && !error && items.length === 0 && <p className="muted">No complaints in this list.</p>}
+      {items.length > 0 && (
+        <ul className="list">
+          {items.map((item) => (
+            <ComplaintRow key={item.id} item={item} onChange={handleChange} />
           ))}
-        </nav>
-
-        {error && <p className="error" role="alert">{error}</p>}
-        {loading && items.length === 0 && !error && <p className="muted">Loading complaints.</p>}
-        {!loading && !error && items.length === 0 && (
-          <p className="muted">No complaints in this list.</p>
-        )}
-        {items.length > 0 && (
-          <ul className="list">
-            {items.map((item) => (
-              <ComplaintRow key={item.id} item={item} onChange={handleChange} />
-            ))}
-          </ul>
-        )}
-      </main>
-    </div>
+        </ul>
+      )}
+    </>
   );
 }

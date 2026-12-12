@@ -99,3 +99,33 @@ export const revealIdentity = (token, complaintId, reason) =>
 
 // No token: this endpoint is public.
 export const publicStats = () => request("/public/stats");
+
+// ---- Student site ----
+export const createComplaint = (token, body) =>
+  request("/complaints", { method: "POST", token, body });
+
+export const myComplaints = (token) => request("/complaints/mine", { token });
+
+export const confirmFix = (token, id, fixed, note) =>
+  request(`/complaints/${id}/confirm`, {
+    method: "POST",
+    token,
+    body: note ? { fixed, note } : { fixed },
+  });
+
+// ---- Answer flow and unassigned complaints ----
+export const addDetail = (token, id, detail, aboutRole) =>
+  request(`/complaints/${id}/details`, {
+    method: "POST",
+    token,
+    body: aboutRole ? { detail, about_role: aboutRole } : { detail },
+  });
+
+export const unassignedComplaints = (token) => request("/admin/complaints/unassigned", { token });
+export const orgRoles = (token) => request("/admin/org-roles", { token });
+export const assignComplaint = (token, id, handlerOrgId, note) =>
+  request(`/admin/complaints/${id}/assign`, {
+    method: "POST",
+    token,
+    body: note ? { handler_org_id: handlerOrgId, note } : { handler_org_id: handlerOrgId },
+  });

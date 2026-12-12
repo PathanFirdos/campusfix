@@ -1,42 +1,75 @@
-// Top bar and section links, shared by every screen.
-// The links are plain "#name" links, so the browser back button works.
+// Page frames. Staff get a side menu. Students and visitors get a top bar.
+// Links are plain "#name" links, so the browser back button works.
 const STAFF = ["handler", "admin", "super_admin"];
-const ITEMS = [
+export const STAFF_ITEMS = [
   { id: "complaints", label: "Complaints", roles: STAFF },
   { id: "approvals", label: "Approvals", roles: ["admin", "super_admin"] },
+  { id: "unassigned", label: "Unassigned", roles: ["admin", "super_admin"] },
   { id: "reveal", label: "Identity reveal", roles: ["super_admin"] },
-  { id: "stats", label: "Public stats", roles: STAFF },
+  { id: "stats", label: "Public numbers", roles: STAFF },
 ];
-const ROLE_LABEL = { handler: "Handler", admin: "Admin", super_admin: "Super admin" };
+export const REPORTER_ITEMS = [
+  { id: "report", label: "Report a problem" },
+  { id: "mine", label: "My complaints" },
+  { id: "stats", label: "Public numbers" },
+];
+export const PUBLIC_ITEMS = [{ id: "stats", label: "Public numbers" }];
 
-// The screens a role may open. This only hides links; the server still decides.
-export const allowedViews = (role) => ITEMS.filter((i) => i.roles.includes(role)).map((i) => i.id);
+const ROLE_LABEL = { handler: "Handler", admin: "Admin", super_admin: "Super admin", user: "Reporter" };
 
-export function Nav({ role, view }) {
+// Hiding a link is only for convenience. The server checks the role on every call.
+export const allowedViews = (role) =>
+  STAFF.includes(role)
+    ? STAFF_ITEMS.filter((i) => i.roles.includes(role)).map((i) => i.id)
+    : REPORTER_ITEMS.map((i) => i.id);
+
+function Link({ item, view, className }) {
+  const active = item.id === view;
   return (
-    <nav className="nav" aria-label="Sections">
-      {ITEMS.filter((i) => i.roles.includes(role)).map((i) => (
-        <a
-          key={i.id}
-          href={`#${i.id}`}
-          className={i.id === view ? "navlink active" : "navlink"}
-          aria-current={i.id === view ? "page" : undefined}
-        >
-          {i.label}
-        </a>
-      ))}
-    </nav>
+    <a
+      href={`#${item.id}`}
+      className={active ? `${className} active` : className}
+      aria-current={active ? "page" : undefined}
+    >
+      {item.label}
+    </a>
   );
 }
 
-// session is null on the public stats page (nobody signed in).
-export default function Shell({ session, onSignOut, view, children }) {
+export function StaffLayout({ session, onSignOut, view, children }) {
+  const { name, access_role: role } = session.user;
+  return (
+    <div className="staff">
+      <aside className="side">
+        <a className="brand" href="#">CampusFix</a>
+        <nav className="side-nav" aria-label="Sections">
+          {STAFF_ITEMS.filter((i) => i.roles.includes(role)).map((i) => (
+            <Link key={i.id} item={i} view={view} className="side-link" />
+          ))}
+        </nav>
+        <div className="side-user">
+          <span className="name">{name}</span>
+          <span className="role">{ROLE_LABEL[role]}</span>
+          <button className="btn" onClick={onSignOut}>Sign out</button>
+        </div>
+      </aside>
+      <main className="content">{children}</main>
+    </div>
+  );
+}
+
+// session is null for visitors who are not signed in.
+export function TopLayout({ session, onSignOut, view, items, children }) {
   return (
     <div className="app">
       <header className="topbar">
         <div className="topbar-inner">
-          <span className="brand">CampusFix</span>
-          {session && <Nav role={session.user.access_role} view={view} />}
+          <a className="brand" href="#">CampusFix</a>
+          <nav className="nav" aria-label="Sections">
+            {items.map((i) => (
+              <Link key={i.id} item={i} view={view} className="navlink" />
+            ))}
+          </nav>
           <div className="who">
             {session ? (
               <>
@@ -45,7 +78,7 @@ export default function Shell({ session, onSignOut, view, children }) {
                 <button className="btn" onClick={onSignOut}>Sign out</button>
               </>
             ) : (
-              <a className="btn" href="#">Staff sign in</a>
+              <a className="btn primary" href="#login">Sign in</a>
             )}
           </div>
         </div>
