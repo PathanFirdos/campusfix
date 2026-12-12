@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { login } from "./api.js";
+import { Banner } from "./Shell.jsx";
 
 export default function Login({ onLogin }) {
   const [email, setEmail] = useState("");
@@ -25,7 +26,9 @@ export default function Login({ onLogin }) {
   }
 
   return (
-    <main className="centered">
+    <div className="shell">
+      <Banner session={null} showSignIn={false} />
+      <main className="centered">
       <section className="panel narrow">
         <h1>Sign in to CampusFix</h1>
         <p className="lead">Students and staff use the same sign-in.</p>
@@ -47,6 +50,7 @@ export default function Login({ onLogin }) {
         </form>
         <p className="hint back"><a href="#">Back to home</a></p>
       </section>
-    </main>
+      </main>
+    </div>
   );
 }

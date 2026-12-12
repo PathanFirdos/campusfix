@@ -74,7 +74,7 @@ function ComplaintRow({ item, onChange }) {
   }
 
   return (
-    <li className={`row ${item.priority || "low"}`}>
+    <li className={`row ${item.priority || "low"} st-${item.status}`}>
       <div className="row-head">
         <h2 className="row-title">
           <span className="row-id">#{item.id}</span>
@@ -87,7 +87,7 @@ function ComplaintRow({ item, onChange }) {
 
       <p className="row-meta">
         <span className={`badge s-${item.status}`}>{STATUS_LABEL[item.status] || item.status}</span>
-        <span>{PRIORITY_LABEL[item.priority] || "No priority"}</span>
+        <span className={`prio p-${item.priority || "none"}`}>{PRIORITY_LABEL[item.priority] || "No priority"}</span>
         {item.location && <span>{item.location}</span>}
         {item.department && <span>{item.department} department</span>}
         {item.affected_count > 1 && <span className="affected">{item.affected_count} people affected</span>}
