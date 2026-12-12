@@ -66,8 +66,10 @@ app.use("/complaints", require("./routes/complaints"));
 app.use("/handler", require("./routes/handler"));
 app.use("/handler", require("./routes/handlerStatus"));
 app.use("/complaints", require("./routes/reporterConfirm"));
+app.use("/complaints", require("./routes/complaintDetails"));
 app.use("/admin", require("./routes/admin"));
 app.use("/admin", require("./routes/adminEscalations"));
+app.use("/admin", require("./routes/adminUnassigned"));
 app.use("/public", require("./routes/publicStats"));
 
 
