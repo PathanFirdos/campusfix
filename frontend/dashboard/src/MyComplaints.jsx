@@ -136,7 +136,7 @@ export default function MyComplaints({ session, onSignOut }) {
             // sorted into a category, but the AI found no handler: the reporter can add a detail
             const needsDetail = c.category_code && !c.handler_role && c.status === "open";
             return (
-              <li key={c.id} className={`row ${c.priority || "low"}`}>
+              <li key={c.id} className={`row ${c.priority || "low"} st-${c.status}`}>
                 <div className="row-head">
                   <h2 className="row-title">
                     <span className="row-id">#{c.id}</span>
