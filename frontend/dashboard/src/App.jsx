@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { clearSession, loadSession, saveSession } from "./api.js";
 import Login from "./Login.jsx";
-import Home from "./Home.jsx";
+import Home from "./HomeX.jsx";
 import Dashboard from "./Dashboard.jsx";
 import Approvals from "./Approvals.jsx";
 import Reveal from "./Reveal.jsx";
