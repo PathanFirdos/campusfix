@@ -56,6 +56,8 @@ CREATE TABLE complaints (
     department         TEXT,
     location           TEXT,
     about_org_id       INT REFERENCES org_chart(id),   -- person complained about
+    about_role         TEXT,                           -- role the reporter named, kept so a retry can use it
+    about_department   TEXT,                           -- department of the person complained about
     handler_org_id     INT REFERENCES org_chart(id),   -- current handler
     priority           TEXT CHECK (priority IN ('low', 'medium', 'high')),
     status             TEXT NOT NULL DEFAULT 'open'

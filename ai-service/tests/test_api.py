@@ -120,3 +120,24 @@ def test_no_duplicate_check_without_complaint_id(monkeypatch):
     monkeypatch.setattr(duplicates, "check_duplicate", must_not_run)
     r = client.post("/route", json={"text": "Wi-Fi down in Block B", "category_code": "FAC_WIFI"})
     assert r.status_code == 200
+
+
+def test_route_uses_about_department(monkeypatch):
+    use_csv_data(monkeypatch)
+    r = client.post("/route", json={"text": "Faculty member is rude in class", "department": "CSE",
+                                    "category_code": "FAC_TEACHER", "about_role": "Faculty",
+                                    "about_department": "IT"})
+    body = r.json()
+    assert r.status_code == 200
+    assert body["handler_role"] == "HOD" and body["handler_org_id"] == 18
+    assert body["about_org_id"] == 25  # Faculty IT
+
+
+def test_route_asks_for_clarification_when_the_role_is_missing_in_that_department(monkeypatch):
+    use_csv_data(monkeypatch)
+    r = client.post("/route", json={"text": "Class teacher is rude", "department": "ENTC",
+                                    "category_code": "FAC_TEACHER", "about_role": "Class Teacher"})
+    body = r.json()
+    assert r.status_code == 200
+    assert body["needs_clarification"] is True and body["handler_org_id"] is None
+
