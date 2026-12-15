@@ -70,6 +70,8 @@ export default function App() {
         {current === "approvals" && <Approvals session={session} onSignOut={handleSignOut} />}
         {current === "unassigned" && <Unassigned session={session} onSignOut={handleSignOut} />}
         {current === "reveal" && <Reveal session={session} onSignOut={handleSignOut} />}
+        {current === "report" && <Report session={session} onSignOut={handleSignOut} />}
+        {current === "mine" && <MyComplaints session={session} onSignOut={handleSignOut} />}
         {current === "stats" && <PublicStats />}
       </StaffLayout>
     );

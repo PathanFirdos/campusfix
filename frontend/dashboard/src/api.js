@@ -99,6 +99,8 @@ export const revealIdentity = (token, complaintId, reason) =>
 
 // No token: this endpoint is public.
 export const publicStats = () => request("/public/stats");
+export const publicLeadership = () => request("/public/leadership");
+export const publicRouting = () => request("/public/routing");
 
 // ---- Student site ----
 export const createComplaint = (token, body) =>

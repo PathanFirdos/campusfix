@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { publicStats } from "./api.js";
+import { categoryName } from "./categories.js";
 
 export default function PublicStats() {
   const [data, setData] = useState(null);
@@ -41,7 +42,7 @@ export default function PublicStats() {
             <tbody>
               {data.categories.map((c) => (
                 <tr key={c.category_code}>
-                  <th scope="row">{c.category_code}</th>
+                  <th scope="row">{categoryName(c.category_code)}</th>
                   <td className="num">{c.total}</td>
                   <td className="num">{c.resolved}</td>
                 </tr>

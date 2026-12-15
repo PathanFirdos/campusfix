@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, changeStatus, listComplaints } from "./api.js";
+import { categoryName } from "./categories.js";
 
 const FILTERS = [
   { value: "open", label: "Open" },
@@ -78,7 +79,7 @@ function ComplaintRow({ item, onChange }) {
       <div className="row-head">
         <h2 className="row-title">
           <span className="row-id">#{item.id}</span>
-          {item.category_code}
+          {categoryName(item.category_code)}
         </h2>
         {due && <span className={due.late ? "due late" : "due"}>{due.text}</span>}
       </div>
@@ -131,6 +132,7 @@ function ComplaintRow({ item, onChange }) {
 export default function Dashboard({ session, onSignOut }) {
   const { token } = session;
   const [filter, setFilter] = useState("open");
+  const [query, setQuery] = useState("");
   const [all, setAll] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -171,7 +173,16 @@ export default function Dashboard({ session, onSignOut }) {
   const overdue = all.filter(
     (i) => i.due_at && !["resolved", "closed"].includes(i.status) && new Date(i.due_at).getTime() < Date.now()
   ).length;
-  const items = filter ? all.filter((i) => i.status === filter) : all;
+  const byStatus = filter ? all.filter((i) => i.status === filter) : all;
+  // Search works on the 50 complaints already loaded: number, text, category name, place, department.
+  const needle = query.trim().toLowerCase();
+  const items = needle
+    ? byStatus.filter((i) =>
+        [`#${i.id}`, i.text, categoryName(i.category_code), i.category_code, i.location, i.department]
+          .filter(Boolean)
+          .some((v) => String(v).toLowerCase().includes(needle))
+      )
+    : byStatus;
 
   return (
     <>
@@ -200,9 +211,22 @@ export default function Dashboard({ session, onSignOut }) {
         ))}
       </nav>
 
+      <div className="search">
+        <label htmlFor="search" className="sr-only">Search complaints</label>
+        <input
+          id="search"
+          type="search"
+          placeholder="Search by number, words, place or category"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+      </div>
+
       {error && <p className="error" role="alert">{error}</p>}
       {loading && all.length === 0 && !error && <p className="muted">Loading complaints.</p>}
-      {!loading && !error && items.length === 0 && <p className="muted">No complaints in this list.</p>}
+      {!loading && !error && items.length === 0 && (
+        <p className="muted">{needle ? "No complaint in this list matches your search." : "No complaints in this list."}</p>
+      )}
       {items.length > 0 && (
         <ul className="list">
           {items.map((item) => (

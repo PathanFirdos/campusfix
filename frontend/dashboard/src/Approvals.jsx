@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, decideEscalation, pendingEscalations } from "./api.js";
+import { categoryName } from "./categories.js";
 
 const PRIORITY_LABEL = { high: "High priority", medium: "Medium priority", low: "Low priority" };
 
@@ -35,7 +36,7 @@ function PendingRow({ item, onDecide }) {
       <div className="row-head">
         <h2 className="row-title">
           <span className="row-id">#{item.complaint_id}</span>
-          {item.category_code}
+          {categoryName(item.category_code)}
         </h2>
         <span className="due">{new Date(item.created_at).toLocaleString()}</span>
       </div>
