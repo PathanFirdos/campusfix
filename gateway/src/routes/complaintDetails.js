@@ -1,4 +1,4 @@
-// POST /complaints/:id/details   body: { "detail": "at least 5 characters", "about_role"?: "HOD" }
+// POST /complaints/:id/details   body: { "detail": "at least 5 characters", "about_role"?: "HOD", "about_department"?: "IT" }
 //
 // Why: when the AI cannot find the right handler (for example the complaint is about "staff" and
 // names no role), the complaint is saved with NO handler and the reporter gets a question.
@@ -29,13 +29,15 @@ router.post("/:id/details", requireAuth, async (req, res) => {
   if (!detail || detail.length < 5) {
     return res.status(400).json({ error: "detail must be at least 5 characters" });
   }
-  const aboutRole = clean(body.about_role, 100);
+  const newRole = clean(body.about_role, 100);
+  const newDepartment = clean(body.about_department, 100);
 
   // Step 1: is it my complaint, and is it still waiting for a handler?
   let row;
   try {
     const found = await pool.query(
-      `SELECT c.text, c.language, c.department, c.location, c.skip_levels, c.status, c.handler_org_id
+      `SELECT c.text, c.language, c.department, c.location, c.skip_levels, c.status, c.handler_org_id,
+              c.about_role, c.about_department
        FROM complaints c JOIN complaint_identity i ON i.complaint_id = c.id
        WHERE c.id = $1 AND i.user_id = $2`,
       [id, req.user.id]
@@ -49,6 +51,10 @@ router.post("/:id/details", requireAuth, async (req, res) => {
   if (row.handler_org_id !== null || row.status !== "open") {
     return res.status(409).json({ error: "This complaint already has a handler" });
   }
+
+  // What the reporter says now wins. Otherwise we keep what was saved with the complaint.
+  const aboutRole = newRole || row.about_role;
+  const aboutDepartment = newDepartment || row.about_department;
 
   // Step 2: route again with the new detail. Nothing is saved until this works.
   const combined = `${row.text}\n\nMore detail from the reporter: ${detail}`;
@@ -65,6 +71,7 @@ router.post("/:id/details", requireAuth, async (req, res) => {
         submitter_org_id: req.user.orgId,
         location: row.location,
         about_role: aboutRole,
+        about_department: aboutDepartment,
         skip_levels: row.skip_levels,
       }),
       signal: AbortSignal.timeout(60000),
@@ -83,10 +90,12 @@ router.post("/:id/details", requireAuth, async (req, res) => {
     const updated = await client.query(
       `UPDATE complaints
        SET text = $1, category_code = $2, handler_org_id = $3, about_org_id = $4, priority = $5,
+           about_role = $7, about_department = $8,
            due_at = now() + make_interval(hours => (SELECT deadline_hours FROM categories WHERE category_code = $2))
        WHERE id = $6 AND handler_org_id IS NULL AND status = 'open'
        RETURNING due_at`,
-      [combined, route.category_code, route.handler_org_id, route.about_org_id, route.priority, id]
+      [combined, route.category_code, route.handler_org_id, route.about_org_id, route.priority, id,
+       aboutRole, aboutDepartment]
     );
     if (updated.rowCount === 0) {
       await client.query("ROLLBACK");

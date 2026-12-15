@@ -10,9 +10,9 @@
 //   Complaints younger than 2 minutes are skipped, so we never race with the original request (60 s timeout).
 //
 // Limits (write them in the README):
-//   - The retry uses only the saved text, language, department, location and skip_levels.
-//     The about_role and category_code hints that the reporter may have sent are not stored,
-//     so the classifier has to find a named role from the text alone.
+//   - The retry uses the saved text, language, department, location, skip_levels, about_role and
+//     about_department. The category_code hint that a caller may have sent is not stored,
+//     so the classifier has to choose the category from the text alone.
 //   - The job runs inside the gateway process. With several gateway copies, each would run it.
 //     The UPDATE only writes while handler_org_id is still empty, but the duplicate check could run twice.
 const { pool } = require("./db");
@@ -35,6 +35,8 @@ async function routeOne(row) {
       department: row.department,
       submitter_org_id: row.submitter_org_id,
       location: row.location,
+      about_role: row.about_role,
+      about_department: row.about_department,
       skip_levels: row.skip_levels,
     }),
     signal: AbortSignal.timeout(60000),
@@ -58,7 +60,7 @@ async function retryPending() {
   try {
     const pending = await pool.query(
       `SELECT c.id, c.text, c.language, c.department, c.location, c.skip_levels,
-              u.org_id AS submitter_org_id
+              c.about_role, c.about_department, u.org_id AS submitter_org_id
        FROM complaints c
        JOIN complaint_identity i ON i.complaint_id = c.id
        JOIN users u ON u.id = i.user_id

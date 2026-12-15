@@ -78,3 +78,10 @@ def test_the_trace_is_returned_by_the_api():
     r = TestClient(app).post("/route", json={"text": "No water in Block A", "category_code": "FAC_WATER", "department": "CSE"})
     assert r.status_code == 200
     assert r.json()["trace"][0].startswith("load_data") and r.json()["trace"][-1].startswith("respond")
+
+
+def test_about_department_reaches_the_routing_step():
+    state = run(category_code="FAC_TEACHER", about_role="Faculty", about_department="IT")
+    assert state["response"]["handler_role"] == "HOD"
+    assert state["response"]["handler_org_id"] == 18  # HOD IT in data/org_chart.csv
+

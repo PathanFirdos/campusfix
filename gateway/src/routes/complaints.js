@@ -14,7 +14,7 @@ function clean(value, max) {
 }
 
 // POST /complaints
-// body: { text, language?, department?, location?, about_role?, skip_levels?, category_code?, is_anonymous? }
+// body: { text, language?, department?, location?, about_role?, about_department?, skip_levels?, category_code?, is_anonymous? }
 router.post("/", requireAuth, async (req, res) => {
   const body = req.body || {};
   const text = clean(body.text, 2000);
@@ -28,6 +28,9 @@ router.post("/", requireAuth, async (req, res) => {
   const language = clean(body.language, 20) || "English";
   const location = clean(body.location, 200);
   const isAnonymous = body.is_anonymous === true;
+  // Who is it about? The role, and the department of that person (empty = the reporter's own department).
+  const aboutRole = clean(body.about_role, 100);
+  const aboutDepartment = clean(body.about_department, 100);
 
   // Step 1: save the complaint and the reporter's identity together, or neither (a transaction).
   const client = await pool.connect();
@@ -40,9 +43,10 @@ router.post("/", requireAuth, async (req, res) => {
       department = u.rows[0] ? u.rows[0].department : null;
     }
     const inserted = await client.query(
-      `INSERT INTO complaints (text, language, department, location, skip_levels, is_anonymous)
-       VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
-      [text, language, department, location, skipLevels, isAnonymous]
+      `INSERT INTO complaints (text, language, department, location, skip_levels, is_anonymous,
+                               about_role, about_department)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id`,
+      [text, language, department, location, skipLevels, isAnonymous, aboutRole, aboutDepartment]
     );
     complaintId = inserted.rows[0].id;
     await client.query(
@@ -76,7 +80,8 @@ router.post("/", requireAuth, async (req, res) => {
         department,
         submitter_org_id: req.user.orgId,
         location,
-        about_role: clean(body.about_role, 100),
+        about_role: aboutRole,
+        about_department: aboutDepartment,
         skip_levels: skipLevels,
         category_code: clean(body.category_code, 50),
       }),

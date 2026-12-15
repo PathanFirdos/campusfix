@@ -32,6 +32,7 @@ class AgentState(TypedDict, total=False):
     submitter_org_id: int | None
     location: str | None
     about_role: str | None
+    about_department: str | None
     skip_levels: int
     category_code: str | None
     # ---- results added by the nodes ----
@@ -80,6 +81,7 @@ def route(state: AgentState) -> dict:
         state["org"], state["categories"], cls.category_code,
         department=state.get("department"), about_role=about_role,
         submitter_org_id=state.get("submitter_org_id"), skip_levels=state.get("skip_levels", 0),
+        about_department=state.get("about_department"),
     )
     who = result.handler["role"] if result.handler else "nobody (needs clarification)"
     return {"routing": result, "trace": [f"route: handler is {who}"]}
