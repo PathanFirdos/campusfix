@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, confirmFix, myComplaints } from "./api.js";
 import AddDetail from "./AddDetail.jsx";
+import { categoryName } from "./categories.js";
 
 const STATUS_LABEL = {
   open: "Submitted",
@@ -140,7 +141,7 @@ export default function MyComplaints({ session, onSignOut }) {
                 <div className="row-head">
                   <h2 className="row-title">
                     <span className="row-id">#{c.id}</span>
-                    {c.category_code || "Being sorted"}
+                    {c.category_code ? categoryName(c.category_code) : "Being sorted"}
                   </h2>
                   <span className={`badge s-${c.status}`}>{STATUS_LABEL[c.status] || c.status}</span>
                 </div>

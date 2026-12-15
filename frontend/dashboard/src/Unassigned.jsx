@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, assignComplaint, orgRoles, unassignedComplaints } from "./api.js";
+import { categoryName } from "./categories.js";
 
 function UnassignedRow({ item, people, onAssign }) {
   const [orgId, setOrgId] = useState("");
@@ -22,7 +23,7 @@ function UnassignedRow({ item, people, onAssign }) {
       <div className="row-head">
         <h2 className="row-title">
           <span className="row-id">#{item.id}</span>
-          {item.category_code || "Not sorted yet"}
+          {item.category_code ? categoryName(item.category_code) : "Not sorted yet"}
         </h2>
         <span className="due">{new Date(item.created_at).toLocaleString()}</span>
       </div>
