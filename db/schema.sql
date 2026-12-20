@@ -153,8 +153,25 @@ CREATE INDEX idx_identity_user           ON complaint_identity (user_id);
 -- Second layer of protection for the accused (docs/00_overview_and_rules.md, section 9).
 -- Handler and user queries should read this view after running:
 --   SET app.org_id = '<the logged-in user's org_id>';   (empty string for normal users)
--- A person never sees a complaint that is about them.
+-- A person never sees a complaint that is about them, or about anyone they report to
+-- (so the accused's subordinates cannot read, approve, reject, assign or reveal it either).
+-- Is `viewer` the same person as `accused`, or does `viewer` report (directly or higher up) to `accused`?
+-- It walks UP the org chart from the viewer. The limit of 20 steps stops a broken chart from looping.
+CREATE OR REPLACE FUNCTION is_self_or_subordinate(viewer INT, accused INT)
+RETURNS BOOLEAN
+LANGUAGE sql STABLE AS $$
+    WITH RECURSIVE chain(id, depth) AS (
+        SELECT viewer, 0
+        UNION ALL
+        SELECT o.reports_to_id, c.depth + 1
+        FROM chain c JOIN org_chart o ON o.id = c.id
+        WHERE o.reports_to_id IS NOT NULL AND c.depth < 20
+    )
+    SELECT EXISTS (SELECT 1 FROM chain WHERE id = accused)
+$$;
+
 CREATE VIEW complaints_visible AS
 SELECT *
 FROM complaints
-WHERE about_org_id IS DISTINCT FROM NULLIF(current_setting('app.org_id', true), '')::int;
+WHERE about_org_id IS NULL
+   OR NOT is_self_or_subordinate(NULLIF(current_setting('app.org_id', true), '')::int, about_org_id);

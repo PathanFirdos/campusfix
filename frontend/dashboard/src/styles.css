@@ -394,3 +394,5 @@ details.more summary { cursor: pointer; color: var(--brand); margin-bottom: 12px
 @media (max-width: 800px) {
   .split { grid-template-columns: 1fr; }
 }
+/* Home: a single live-number box keeps a normal width instead of stretching across the page */
+.stats-home { grid-template-columns: repeat(auto-fill, minmax(200px, 260px)); }
