@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { ApiError, confirmFix, myComplaints } from "./api.js";
+import { ApiError, cancelComplaint, confirmFix, myComplaints } from "./api.js";
 import AddDetail from "./AddDetail.jsx";
 import { categoryName } from "./categories.js";
 
@@ -10,6 +10,7 @@ const STATUS_LABEL = {
   resolved: "Fixed, please confirm",
   closed: "Closed",
   escalation_pending_approval: "Escalated, waiting for approval",
+  cancelled: "Cancelled",
 };
 const STEPS = ["Submitted", "Assigned", "In progress", "Resolved", "Closed"];
 
@@ -72,8 +73,40 @@ function Confirm({ id, onDone }) {
   );
 }
 
+function Cancel({ id, onCancel }) {
+  const [asking, setAsking] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  async function send() {
+    setBusy(true);
+    setError("");
+    try {
+      await onCancel(id);
+    } catch (err) {
+      setError(err.message);
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="actions">
+      {asking ? (
+        <>
+          <span>Cancel this complaint? This cannot be undone.</span>
+          <button className="btn primary" onClick={send} disabled={busy}>Yes, cancel it</button>
+          <button className="btn" onClick={() => setAsking(false)} disabled={busy}>Keep it</button>
+        </>
+      ) : (
+        <button className="btn" onClick={() => setAsking(true)}>Cancel complaint</button>
+      )}
+      {error && <p className="error" role="alert">{error}</p>}
+    </div>
+  );
+}
+
 function dueText(c) {
-  if (!c.due_at || c.status === "resolved" || c.status === "closed") return null;
+  if (!c.due_at || ["resolved", "closed", "cancelled"].includes(c.status)) return null;
   const late = new Date(c.due_at).getTime() < Date.now();
   const when = new Date(c.due_at).toLocaleString();
   return { text: late ? `Deadline passed: ${when}` : `Deadline: ${when}`, late };
@@ -108,6 +141,16 @@ export default function MyComplaints({ session, onSignOut }) {
   async function handleConfirm(id, fixed, note) {
     try {
       await confirmFix(token, id, fixed, note);
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 401) onSignOut();
+      throw err;
+    }
+    await load();
+  }
+
+  async function handleCancel(id) {
+    try {
+      await cancelComplaint(token, id);
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) onSignOut();
       throw err;
@@ -151,7 +194,8 @@ export default function MyComplaints({ session, onSignOut }) {
                   {c.is_anonymous && <span>Anonymous</span>}
                   {due && <span className={due.late ? "late-text" : ""}>{due.text}</span>}
                 </p>
-                <Steps current={stepIndex(c)} />
+                {c.status !== "cancelled" && <Steps current={stepIndex(c)} />}
+                {c.status === "open" && <Cancel id={c.id} onCancel={handleCancel} />}
                 {c.status === "reopened" && (
                   <p className="waiting">You said it was not fixed. The handler has been asked to look again.</p>
                 )}

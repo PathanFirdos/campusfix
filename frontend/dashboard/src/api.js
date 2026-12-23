@@ -134,3 +134,6 @@ export const assignComplaint = (token, id, handlerOrgId, note) =>
     token,
     body: note ? { handler_org_id: handlerOrgId, note } : { handler_org_id: handlerOrgId },
   });
+
+export const cancelComplaint = (token, id) =>
+  request(`/complaints/${id}/cancel`, { method: "POST", token });

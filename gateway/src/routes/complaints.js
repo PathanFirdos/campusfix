@@ -150,4 +150,40 @@ router.get("/mine", requireAuth, async (req, res) => {
   }
 });
 
+// POST /complaints/:id/cancel : the reporter withdraws their own complaint before work starts.
+// Nothing is deleted. changed_by_user_id stays empty so history never reveals the reporter.
+router.post("/:id/cancel", requireAuth, async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id < 1) {
+    return res.status(400).json({ error: "invalid complaint id" });
+  }
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const updated = await client.query(
+      `UPDATE complaints c SET status = 'cancelled'
+       FROM complaint_identity i
+       WHERE c.id = $1 AND i.complaint_id = c.id AND i.user_id = $2 AND c.status = 'open'
+       RETURNING c.id`,
+      [id, req.user.id]
+    );
+    if (updated.rowCount === 0) {
+      await client.query("ROLLBACK");
+      return res.status(409).json({ error: "This complaint cannot be cancelled" });
+    }
+    await client.query(
+      "INSERT INTO status_history (complaint_id, status, note) VALUES ($1, 'cancelled', 'Cancelled by the reporter')",
+      [id]
+    );
+    await client.query("COMMIT");
+    res.json({ complaint_id: id, status: "cancelled" });
+  } catch (err) {
+    await client.query("ROLLBACK").catch(() => {});
+    console.error("cancel failed:", err.message);
+    res.status(500).json({ error: "Something went wrong" });
+  } finally {
+    client.release();
+  }
+});
+
 module.exports = router;
