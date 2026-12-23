@@ -72,6 +72,7 @@ app.use("/admin", require("./routes/adminEscalations"));
 app.use("/admin", require("./routes/adminUnassigned"));
 app.use("/public", require("./routes/publicStats"));
 app.use("/public", require("./routes/publicInfo"));
+app.use("/auth", require("./routes/register"));
 
 
 const PORT = Number(process.env.GATEWAY_PORT || 3000);

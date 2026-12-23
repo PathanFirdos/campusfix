@@ -43,7 +43,9 @@ export default function App() {
 
   // Visitors: home page, sign in, public numbers.
   if (!session) {
-    if (view === "login") return <Login onLogin={handleLogin} />;
+    if (view === "login" || view === "signup") {
+      return <Login key={view} mode={view} onLogin={handleLogin} />;
+    }
     if (view === "stats") {
       return (
         <TopLayout session={null} view="stats" items={PUBLIC_ITEMS}>

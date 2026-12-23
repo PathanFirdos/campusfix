@@ -169,7 +169,8 @@ export default function Home() {
             people, sets a deadline, and closes it only when you confirm the fix.
           </p>
           <div className="actions">
-            <a className="btn primary" href="#login">Sign in to report a problem</a>
+            <a className="btn primary" href="#signup">Create profile</a>
+            <a className="btn" href="#login">Sign in</a>
             <a className="btn" href="#stats">See public numbers</a>
           </div>
         </div>

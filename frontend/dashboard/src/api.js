@@ -68,6 +68,9 @@ async function request(path, { method = "GET", token, body } = {}) {
 export const login = (email, password) =>
   request("/auth/login", { method: "POST", body: { email, password } });
 
+export const register = (profile) =>
+  request("/auth/register", { method: "POST", body: profile });
+
 export const listComplaints = (token, status) =>
   request(`/handler/complaints${status ? `?status=${encodeURIComponent(status)}` : ""}`, { token });
 
