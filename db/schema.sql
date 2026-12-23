@@ -62,7 +62,7 @@ CREATE TABLE complaints (
     priority           TEXT CHECK (priority IN ('low', 'medium', 'high')),
     status             TEXT NOT NULL DEFAULT 'open'
                        CHECK (status IN ('open', 'in_progress', 'resolved', 'closed',
-                                         'reopened', 'escalation_pending_approval')),
+                                         'reopened', 'escalation_pending_approval', 'cancelled')),
     escalation_level   INT NOT NULL DEFAULT 0,
     skip_levels        INT NOT NULL DEFAULT 0 CHECK (skip_levels BETWEEN 0 AND 3),
     duplicate_group_id INT REFERENCES duplicate_groups(id),

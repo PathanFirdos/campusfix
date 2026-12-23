@@ -32,7 +32,7 @@ router.get("/stats", statsLimiter, async (req, res) => {
               count(*)::int AS total,
               count(*) FILTER (WHERE status IN ('resolved', 'closed'))::int AS resolved
        FROM complaints
-       WHERE category_code IS NOT NULL
+       WHERE category_code IS NOT NULL AND status <> 'cancelled'
        GROUP BY category_code
        ORDER BY total DESC, category_code`
     );
