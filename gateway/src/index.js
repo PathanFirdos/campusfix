@@ -10,6 +10,7 @@ const { loginLimiter } = require("./rateLimit");
 const { startRetryJob } = require("./retryRouting");
 
 const app = express();
+app.set("trust proxy", 1); // nginx is in front
 app.use(express.json({ limit: "100kb" }));
 
 app.get("/health", (req, res) => res.json({ status: "ok" }));
