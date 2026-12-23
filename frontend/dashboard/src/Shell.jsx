@@ -162,7 +162,7 @@ export function TopLayout({ session, onSignOut, view, items, children }) {
       session={session}
       onSignOut={onSignOut}
       view={view}
-      groups={[{ label: session ? "Student" : "Menu", items }]}
+      groups={[{ label: !session ? "Menu" : session.user.user_type === "student" ? "Student" : session.user.user_type === "faculty" ? "Faculty" : "Staff", items }]}
     >
       {children}
     </Frame>
