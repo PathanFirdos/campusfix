@@ -9,7 +9,8 @@
 //   POST /admin/escalations/:complaintId/approve   handler becomes the target, status goes back to what it was
 //   POST /admin/escalations/:complaintId/reject    handler stays, status goes back, escalation_level goes back by 1
 //
-// Who: admin and super_admin. Complaints about the caller are hidden by the view complaints_visible.
+// Who: admin and super_admin. Complaints about the caller, or about anyone the caller reports to, are hidden
+// by the view complaints_visible. The person who is escalating (the current handler) never decides it either.
 // Every decision writes status_history and audit_log in the same transaction.
 const express = require("express");
 const { pool } = require("../db");
@@ -35,8 +36,9 @@ router.get("/escalations/pending", requireAuth, requireRole(...ADMINS), async (r
        JOIN org_chart fo ON fo.id = e.from_org_id
        JOIN org_chart t ON t.id = e.to_org_id
        WHERE e.needs_approval AND e.approved_by IS NULL
+         AND e.from_org_id IS DISTINCT FROM $2::int
        ORDER BY e.complaint_id, e.id DESC`,
-      [PENDING]
+      [PENDING, Number(req.user.orgId) || null]
     );
     await client.query("COMMIT");
     res.json({ pending: result.rows });
@@ -77,7 +79,7 @@ async function decide(req, res, approve) {
     }
 
     const esc = await client.query(
-      `SELECT e.id, e.to_org_id, o.role AS to_role
+      `SELECT e.id, e.to_org_id, e.from_org_id, o.role AS to_role
        FROM escalations e JOIN org_chart o ON o.id = e.to_org_id
        WHERE e.complaint_id = $1 ORDER BY e.id DESC LIMIT 1`,
       [id]
@@ -93,6 +95,11 @@ async function decide(req, res, approve) {
     }
     const previousStatus = prev.rows[0] ? prev.rows[0].status : "open";
     const target = esc.rows[0];
+    // The handler who is escalating cannot approve or reject their own escalation.
+    if (Number(req.user.orgId) === target.from_org_id) {
+      await client.query("ROLLBACK");
+      return res.status(403).json({ error: "You handle this complaint, so another admin must decide this escalation" });
+    }
 
     let updated;
     if (approve) {

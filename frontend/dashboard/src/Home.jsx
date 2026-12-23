@@ -7,11 +7,11 @@ const TRAIL = ["Submitted", "Assigned", "In progress", "Resolved", "Closed"];
 const FAQ = [
   {
     q: "Can the person handling my complaint see my name?",
-    a: "No. The handler sees the text, the place and the priority, never who reported it. Only the Principal can open a reporter's identity, and the reason is saved in a log that cannot be edited.",
+    a: "No. The handler sees the text, the place and the priority, never who reported it. Only the Principal or the Director can open a reporter's identity, never for a complaint about themselves or about someone they report to. The reason is saved in a log that cannot be edited.",
   },
   {
     q: "What if my complaint is about the person who would normally handle it?",
-    a: "A complaint about a person always goes to that person's manager, never to the person. If the manager is also the reporter, it goes one level higher.",
+    a: "A complaint about a person always goes to that person's manager, never to the person. The people who report to that person cannot read it, approve it or assign it either. If the manager is also the reporter, it goes one level higher.",
   },
   {
     q: "What if many students report the same problem?",
@@ -69,7 +69,7 @@ function LiveNumbers() {
         </p>
       )}
       {shown.length > 0 && (
-        <div className="stats">
+        <div className="stats stats-home">
           {shown.map((c) => (
             <div className="stat" key={c.category_code}>
               <b>{c.total}</b>
@@ -108,7 +108,7 @@ function WhoHandlesWhat() {
             <tbody>
               {data.categories.map((c) => {
                 const info = CATEGORY_INFO[c.category_code];
-                const chain = [c.escalation_1, c.escalation_2].filter(Boolean).map(withStar);
+                const chain = [...new Set([c.escalation_1, c.escalation_2].filter(Boolean))].map(withStar);
                 return (
                   <tr key={c.category_code}>
                     <th scope="row">
@@ -224,9 +224,9 @@ export default function Home() {
           <h2>Our privacy promise</h2>
           <ul>
             <li>The handler never sees who reported a complaint.</li>
-            <li>Only the Principal can open an identity, and must write a reason first.</li>
+            <li>Only the Principal or the Director can open an identity, and must write a reason first.</li>
             <li>Every opening is saved in a log that cannot be changed.</li>
-            <li>A person never receives a complaint about themselves.</li>
+            <li>A complaint is hidden from the person it is about and from everyone who reports to that person.</li>
           </ul>
         </div>
         <div className="card limits">
@@ -234,6 +234,7 @@ export default function Home() {
           <ul>
             <li>Software cannot fully hide a reporter. In a small department, the words of a complaint can point to one person.</li>
             <li>Serious cases, such as harassment, must also go to the official grievance cell of the college.</li>
+            <li>At the very top, software cannot stop bias. Nobody inside CampusFix is above the Director, so a complaint about the Director has no reviewer here. If you doubt the system, go to the college grievance cell or the university.</li>
             <li>Automatic deadline checks and email alerts are planned, not built yet.</li>
           </ul>
         </div>

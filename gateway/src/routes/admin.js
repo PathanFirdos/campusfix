@@ -6,8 +6,9 @@
 //  1. Only super_admin can open an identity.
 //  2. A reason is required, and it is written to audit_log in the SAME transaction as the read.
 //     If anything fails, nothing is revealed and nothing is logged.
-//  3. A super_admin cannot open the identity behind a complaint about themselves
-//     (the complaint is hidden from them by the view complaints_visible, so they get "not found").
+//  3. A super_admin cannot open the identity behind a complaint about themselves or about anyone
+//     they report to (the complaint is hidden from them by the view complaints_visible, so they get
+//     "not found").
 const express = require("express");
 const { pool } = require("../db");
 const { requireAuth, requireRole } = require("../auth");

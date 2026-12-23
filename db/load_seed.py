@@ -31,7 +31,7 @@ def read_csv(name):
 
 
 def access_role(role):
-    if role == "Principal":
+    if role in ("Principal", "Director"):  # the Director decides what concerns the Principal
         return "super_admin"
     if role in ("Registrar", "Admin Officer"):
         return "admin"

@@ -4,9 +4,11 @@
 //   GET  /admin/org-roles                   the org chart (id, role, name) for the "assign to" list
 //   POST /admin/complaints/:id/assign       body: { "handler_org_id": 5, "note"?: "..." }
 //
-// Who: admin and super_admin. Complaints about the caller are hidden by the view complaints_visible.
+// Who: admin and super_admin. Complaints about the caller, or about anyone the caller reports to, are hidden
+// by the view complaints_visible.
 // An assignment writes status_history and audit_log in the same transaction.
-// The database check handler_not_accused stops a complaint from going to the person it is about.
+// A complaint cannot go to the person it is about (database check handler_not_accused) or to anyone who
+// reports to that person, because they could not see it (function is_self_or_subordinate).
 const express = require("express");
 const { pool } = require("../db");
 const { requireAuth, requireRole } = require("../auth");
@@ -78,6 +80,13 @@ router.post("/complaints/:id/assign", requireAuth, requireRole(...ADMINS), async
       }
       const org = await client.query("SELECT role FROM org_chart WHERE id = $1", [orgId]);
       if (org.rowCount === 0) return { code: 400, error: "No such person in the org chart" };
+      const conflict = await client.query(
+        "SELECT is_self_or_subordinate($1::int, about_org_id) AS conflict FROM complaints WHERE id = $2 AND about_org_id IS NOT NULL",
+        [orgId, id]
+      );
+      if (conflict.rows[0] && conflict.rows[0].conflict) {
+        return { code: 400, error: "A complaint cannot be handled by the person it is about, or by someone who reports to that person" };
+      }
 
       await client.query(
         `UPDATE complaints c
