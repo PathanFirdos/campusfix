@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ApiError, createComplaint } from "./api.js";
 import AddDetail from "./AddDetail.jsx";
+import { categoryName } from "./categories.js";
 
 const PRIORITY_LABEL = { high: "High", medium: "Medium", low: "Low" };
 const MIN_TEXT = 10; // the server enforces the same minimum
@@ -9,8 +10,8 @@ export default function Report({ session, onSignOut }) {
   const [text, setText] = useState("");
   const [location, setLocation] = useState("");
   const [language, setLanguage] = useState("English");
-  const [anonymous, setAnonymous] = useState(true);
   const [aboutRole, setAboutRole] = useState("");
+  const [aboutDepartment, setAboutDepartment] = useState("");
   const [skipLevels, setSkipLevels] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -22,14 +23,16 @@ export default function Report({ session, onSignOut }) {
     event.preventDefault();
     setBusy(true);
     setError("");
-    const body = { text: text.trim(), language, is_anonymous: anonymous, skip_levels: skipLevels };
+    const body = { text: text.trim(), language, is_anonymous: true, skip_levels: skipLevels };
     if (location.trim()) body.location = location.trim();
     if (aboutRole.trim()) body.about_role = aboutRole.trim();
+    if (aboutDepartment) body.about_department = aboutDepartment;
     try {
       setResult(await createComplaint(session.token, body));
       setText("");
       setLocation("");
       setAboutRole("");
+      setAboutDepartment("");
       setSkipLevels(0);
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
@@ -52,7 +55,7 @@ export default function Report({ session, onSignOut }) {
         ) : (
           <dl className="facts">
             <dt>Assigned to</dt><dd>{result.handler_role || "Not assigned yet"}</dd>
-            <dt>Category</dt><dd>{result.category_code}</dd>
+            <dt>Category</dt><dd>{result.category_code ? categoryName(result.category_code) : "Not decided yet"}</dd>
             <dt>Priority</dt><dd>{PRIORITY_LABEL[result.priority] || result.priority}</dd>
             <dt>Deadline</dt><dd>{result.due_at ? new Date(result.due_at).toLocaleString() : "Not set"}</dd>
             {result.affected_count > 1 && (
@@ -109,17 +112,10 @@ export default function Report({ session, onSignOut }) {
               <option>Marathi</option>
             </select>
           </div>
-          <div className="field check">
-            <input id="anon" type="checkbox" checked={anonymous}
-              onChange={(e) => setAnonymous(e.target.checked)} />
-            <label htmlFor="anon">
-              Report anonymously
-              <span className="hint block">
-                The person handling your complaint never sees your name, in either case. Only the
-                Principal can open an identity, and every opening is logged with a reason.
-              </span>
-            </label>
-          </div>
+          <p className="notice">
+            The person handling your complaint never sees your name. Only the Principal or the
+            Director can open an identity, and every opening is logged with a reason.
+          </p>
 
           <details className="more">
             <summary>More options</summary>
@@ -130,6 +126,15 @@ export default function Report({ session, onSignOut }) {
               <span className="hint">
                 The complaint then goes to that person's manager, never to the person.
               </span>
+            </div>
+            <div className="field">
+              <label htmlFor="about-dept">Their department (optional)</label>
+              <select id="about-dept" value={aboutDepartment} onChange={(e) => setAboutDepartment(e.target.value)}>
+                <option value="">Same as mine</option>
+                <option>CSE</option>
+                <option>IT</option>
+                <option>ENTC</option>
+              </select>
             </div>
             <div className="field">
               <label htmlFor="skip">Send it higher up</label>
